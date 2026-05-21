@@ -65,7 +65,7 @@ Dragutin Oreški is an AI Engineer based in Zagreb. His public site focuses on d
 
 Current public context:
 
-- Lead AI Engineer at QED Code since December 2024.
+- Lead AI Engineer at QED Code since December 2024, working on SEERai by Galorath Incorporated.
 - Lecturer at Algebra Bernays in April 2026 for a 60-hour course on AI benefits and risks.
 - Creator of UI Suputnik, a Croatian-language course companion for introductory AI concepts.
 - Builder of the Pokedex side project, a handheld Raspberry Pi object-recognition device.

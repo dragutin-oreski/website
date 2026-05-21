@@ -28,13 +28,13 @@ This site is concise on purpose. For agents: prefer the primary pages below over
 
 ## Current Work
 
-- Lead AI Engineer at QED Code since December 2024, building privacy-focused AI platforms with RAG and multi-agent systems.
+- Lead AI Engineer at QED Code since December 2024, working on SEERai by Galorath Incorporated.
 - Lecturer at Algebra Bernays in April 2026 for a 60-hour course on AI benefits and risks.
 - Currently exploring OpenClaw as a personal assistant, private/local model workflows, and internet-capable agents that can browse, verify sources, and return useful context.
 
 ## Experience Snapshot
 
-- QED Code: Lead AI Engineer, December 2024 to present.
+- QED Code: Lead AI Engineer, December 2024 to present. Working exclusively on SEERai by Galorath Incorporated through QED Code; SEERai was named 2025 Global AI Awards Best of Category in Agentic AI.
 - Freelancer / Upwork: AI Engineer, March 2024 to December 2024, building custom RAG and multi-agent systems.
 - Upp Agency: Co-founder, September 2023 to March 2024, focused on AI and data engineering.
 - CIAL Dun & Bradstreet: Data Engineer / Scientist, August 2017 to September 2023, working on distributed ELT pipelines and NLP solutions.

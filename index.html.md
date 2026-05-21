@@ -21,7 +21,7 @@ Agent-readable overview: https://dragutinoreski.com/llms.txt
 
 ## Current Work
 
-- Lead AI Engineer at QED Code since December 2024, building privacy-focused AI platforms using RAG and multi-agent systems.
+- Lead AI Engineer at QED Code since December 2024, working on SEERai by Galorath Incorporated.
 - Lecturer at Algebra Bernays in April 2026 for a 60-hour course on AI benefits and risks.
 - Created UI Suputnik as a companion for Algebra Bernays students to revisit AI concepts and practice between lectures.
 
@@ -38,7 +38,8 @@ Agent-readable overview: https://dragutinoreski.com/llms.txt
 
 - Role: Lead AI Engineer.
 - Dates: December 2024 to present.
-- Work: Building privacy-focused AI platforms for government clients using RAG and multi-agent systems.
+- Work: Working exclusively on SEERai by Galorath Incorporated through QED Code.
+- Recognition: SEERai was named 2025 Global AI Awards Best of Category in Agentic AI: https://www.globalaiaward.com/winners?y=2025
 - Public details on the site mention LangGraph multi-agent systems, private RAG platforms, self-hosted Llama optimization, Langfuse observability, and DeepEval evaluation.
 
 ### Freelancer / Upwork
