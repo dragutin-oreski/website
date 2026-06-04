@@ -44,8 +44,8 @@
                 ],
                 "worksFor": {
                     "@type": "Organization",
-                    "name": "QED Code",
-                    "url": "https://qedcode.io"
+                    "name": "MEGI Health",
+                    "url": "https://megi.ai"
                 },
                 "affiliation": [
                     {
@@ -55,8 +55,8 @@
                     },
                     {
                         "@type": "Organization",
-                        "name": "QED Code",
-                        "url": "https://qedcode.io"
+                        "name": "MEGI Health",
+                        "url": "https://megi.ai"
                     }
                 ],
                 "mainEntityOfPage": {
@@ -76,6 +76,9 @@
                 "hasPart": [
                     {
                         "@id": "https://dragutinoreski.com/#profile"
+                    },
+                    {
+                        "@id": "https://dragutinoreski.com/blog/#blog"
                     },
                     {
                         "@id": "https://dragutinoreski.com/courses/ui-suputnik/#course-companion"
@@ -105,6 +108,20 @@
                 },
                 "mainEntity": {
                     "@id": "https://dragutinoreski.com/#person"
+                }
+            },
+            {
+                "@type": "Blog",
+                "@id": "https://dragutinoreski.com/blog/#blog",
+                "url": "https://dragutinoreski.com/blog/",
+                "name": "Dragutin Oreški - Blog",
+                "description": "Notes on building AI systems: agent workflows, migrations, evaluation, and what actually holds up in production.",
+                "inLanguage": "en",
+                "author": {
+                    "@id": "https://dragutinoreski.com/#person"
+                },
+                "isPartOf": {
+                    "@id": "https://dragutinoreski.com/#website"
                 }
             },
             {
@@ -203,24 +220,30 @@
                     {
                         "@type": "ListItem",
                         "position": 2,
+                        "url": "https://dragutinoreski.com/blog/",
+                        "name": "Blog"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 3,
                         "url": "https://dragutinoreski.com/courses/ui-suputnik/",
                         "name": "UI Suputnik"
                     },
                     {
                         "@type": "ListItem",
-                        "position": 3,
+                        "position": 4,
                         "url": "https://dragutinoreski.com/side-projects/pokedex/",
                         "name": "Pokedex"
                     },
                     {
                         "@type": "ListItem",
-                        "position": 4,
+                        "position": 5,
                         "url": "https://dragutinoreski.com/side-projects/teslai/",
                         "name": "TeslAI"
                     },
                     {
                         "@type": "ListItem",
-                        "position": 5,
+                        "position": 6,
                         "url": "https://strategy.dragutinoreski.com/",
                         "name": "Strategy analyzer"
                     }
@@ -241,7 +264,7 @@
             --muted:      #6f6754;
             --muted-soft: #a59c84;
 
-            --paper:      #faf8f3;
+            --paper:      #ffffff;
             --paper-warm: #f3ede1;
             --card:       #fbf7ec;
 
@@ -638,6 +661,7 @@
         </a>
         <nav class="topbar-nav">
             <a href="/" class="active">Home</a>
+            <a href="blog/">Blog</a>
             <a href="courses/ui-suputnik/">Courses</a>
             <a href="#projects">Projects</a>
             <a href="dragutin_oreski_cv.pdf">CV</a>
@@ -654,9 +678,9 @@
 
             <p class="lately">Lately, I&rsquo;ve been into:</p>
             <ul class="bullet-tight">
-                <li>Setting up <em>OpenClaw</em> as a personal assistant for everyday research, planning, and coding.</li>
-                <li>Building a super-private version around locally hosted models, where sensitive context never has to leave my machine.</li>
-                <li>Experimenting with an internet-capable version that can browse, verify sources, and bring back useful context.</li>
+                <li><em>Proactive medicine</em> &mdash; care that reaches out before symptoms do, instead of waiting for the next appointment.</li>
+                <li>Keeping clinical AI auditable: deterministic rules decide <em>what</em> and <em>when</em>; the LLM only shapes <em>how</em> it&rsquo;s said.</li>
+                <li>Replacing no-code health flows with versioned, tested code &mdash; owning the rails.</li>
             </ul>
         </div>
         <div class="intro-right">
@@ -681,6 +705,12 @@
         <h3>Timeline</h3>
         <ul class="now-list" id="nowList">
             <li class="current">
+                <span class="now-month">May 2026</span>
+                <div class="body">
+                    Migrated a WhatsApp health chatbot off <strong>Infobip Answers</strong> to Python with Claude Code&rsquo;s <strong>/goal and dynamic workflows</strong> &mdash; <a href="blog/migrating-off-infobip-answers/">written up on the blog</a>.
+                </div>
+            </li>
+            <li>
                 <span class="now-month">Apr 2026</span>
                 <div class="body">
                     Created <a href="courses/ui-suputnik/index.html"><strong>UI Suputnik</strong></a> as a companion for my Algebra Bernays students, helping them revisit AI concepts and practice between lectures.
@@ -692,7 +722,7 @@
                     Set up reusable <strong>skills that automate ETL work</strong> we previously had to do by hand &mdash; turning recurring data wrangling into one-shot agent calls.
                 </div>
             </li>
-            <li>
+            <li class="hidden-month">
                 <span class="now-month">Jan &ndash; Feb 2026</span>
                 <div class="body">
                     Implemented <strong>company-wide Claude Code usage policies</strong> and ran upskilling sessions so the team can lean on it safely and effectively.
@@ -759,6 +789,24 @@
         <h3>Work</h3>
         <ul class="work">
             <li class="current">
+                <span class="range"><span class="dates date-single">Jun 2026</span></span>
+                <div class="job-header">
+                    <img src="img/logos/megi_logo.png" alt="MEGI Health logo" class="company-logo">
+                    <div class="job-content">
+                        <a href="https://megi.ai" class="company-name">MEGI Health</a>
+                        <div class="job-title">Founding Engineer</div>
+                    </div>
+                </div>
+                <details>
+                    <summary>Building AI for proactive maternal and cardiovascular care.</summary>
+                    <ul class="detail-list">
+                        <li>Migrated the WhatsApp delivery layer off <strong>Infobip Answers</strong> into owned, test-covered Python &mdash; <a href="blog/migrating-off-infobip-answers/">the write-up</a>.</li>
+                        <li>Working on <strong>LLM-driven patient conversations</strong> bounded by deterministic clinical rules.</li>
+                    </ul>
+                </details>
+            </li>
+
+            <li class="current">
                 <span class="range"><span class="dates date-single">Apr 2026</span></span>
                 <div class="job-header">
                     <img src="img/logos/algebra-symbol.svg" alt="Algebra Bernays logo" class="company-logo">
@@ -778,8 +826,8 @@
                 </details>
             </li>
 
-            <li class="current">
-                <span class="range"><span class="dates date-single">Dec 2024</span></span>
+            <li>
+                <span class="range"><span class="dates date-range"><span class="date-start">Dec 2024</span><span class="range-dash">&ndash;</span><span class="date-end">Jun 2026</span></span></span>
                 <div class="job-header">
                     <img src="img/logos/qed_logo.jpg" alt="QED Code logo" class="company-logo">
                     <div class="job-content">
@@ -788,7 +836,7 @@
                     </div>
                 </div>
                 <details>
-                    <summary>Working on SEERai by Galorath Incorporated through QED Code.</summary>
+                    <summary>Worked on SEERai by Galorath Incorporated through QED Code.</summary>
                     <ul class="detail-list">
                         <li>Focused exclusively on <strong>SEERai by Galorath Incorporated</strong>, which was named <a href="https://www.globalaiaward.com/winners?y=2025">2025 Global AI Awards Best of Category</a> in Agentic AI.</li>
                         <li>Designed a <strong>LangGraph multi-agent system</strong> for generating project breakdowns from private customer documents.</li>
@@ -900,7 +948,7 @@
     <footer class="colophon">
         <span>Dragutin Oreški</span>
         <span>Anonymous analytics · no session replay</span>
-        <span>Zagreb &middot; Last updated May 2026</span>
+        <span>Zagreb &middot; Last updated June 2026</span>
     </footer>
 
 </body>

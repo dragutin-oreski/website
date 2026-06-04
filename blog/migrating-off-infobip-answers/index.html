@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Migrating 700+ chatbot dialogs off Infobip Answers with Claude Code · Dragutin Oreški</title>
+    <meta name="description" content="How /goal runs and dynamic agent workflows on Opus 4.8 — days after release — turned a 3.1 MB chatbot platform export into owned, tested Python over one weekend.">
+    <link rel="canonical" href="https://dragutinoreski.com/blog/migrating-off-infobip-answers/">
+    <link rel="alternate" type="text/markdown" href="https://dragutinoreski.com/blog/migrating-off-infobip-answers/index.html.md" title="Markdown version">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "BlogPosting",
+                "@id": "https://dragutinoreski.com/blog/migrating-off-infobip-answers/#post",
+                "url": "https://dragutinoreski.com/blog/migrating-off-infobip-answers/",
+                "headline": "Migrating 700+ chatbot dialogs off Infobip Answers with Claude Code",
+                "description": "How /goal runs and dynamic agent workflows on Opus 4.8 — days after release — turned a 3.1 MB chatbot platform export into owned, tested Python over one weekend.",
+                "inLanguage": "en",
+                "datePublished": "2026-05-31",
+                "author": {
+                    "@id": "https://dragutinoreski.com/#person"
+                },
+                "isPartOf": {
+                    "@id": "https://dragutinoreski.com/blog/#blog"
+                },
+                "keywords": [
+                    "Claude Code",
+                    "agent workflows",
+                    "chatbot migration",
+                    "Infobip Answers",
+                    "state machine",
+                    "conformance testing"
+                ]
+            },
+            {
+                "@type": "Blog",
+                "@id": "https://dragutinoreski.com/blog/#blog",
+                "url": "https://dragutinoreski.com/blog/",
+                "name": "Dragutin Oreški - Blog"
+            },
+            {
+                "@type": "Person",
+                "@id": "https://dragutinoreski.com/#person",
+                "name": "Dragutin Oreški",
+                "url": "https://dragutinoreski.com/",
+                "sameAs": [
+                    "https://github.com/dragutin-oreski",
+                    "https://www.linkedin.com/in/dragutinoreski"
+                ]
+            }
+        ]
+    }
+    </script>
+    <style>
+        /* ── Shared design tokens (mirrors tokens.css) ──────── */
+        :root {
+            --serif: "Source Serif 4", "Iowan Old Style", "Charter", Georgia, serif;
+            --sans:  "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            --mono:  "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+            --ink:        #1a1814;
+            --ink-2:      #3a352c;
+            --muted:      #6f6754;
+            --muted-soft: #a59c84;
+
+            --paper:      #ffffff;
+            --card:       #fbf7ec;
+
+            --rule:       #e6dfcf;
+            --rule-soft:  #f0eadc;
+
+            --accent:      oklch(0.55 0.10 65);
+            --accent-soft: oklch(0.92 0.04 70);
+            --accent-wash: #efe3c7;
+
+            --col-narrow: 760px;
+        }
+
+        * { box-sizing: border-box; }
+        html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+        body {
+            font-family: var(--sans);
+            font-size: 16px;
+            line-height: 1.6;
+            max-width: var(--col-narrow);
+            margin: 0 auto;
+            padding: 32px 28px 96px;
+            background: var(--paper);
+            color: var(--ink);
+            text-rendering: optimizeLegibility;
+        }
+
+        /* ── Topbar (shared shell) ──────────────────────────── */
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--rule);
+            margin-bottom: 56px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            color: inherit;
+        }
+        .brand-mark {
+            display: inline-grid;
+            place-items: center;
+            width: 38px; height: 38px;
+            border: 1.5px solid var(--ink);
+            border-radius: 50%;
+            background: var(--card);
+            font-family: var(--serif);
+            font-size: 19px;
+            font-style: italic;
+        }
+        .brand-name {
+            display: block;
+            font-family: var(--serif);
+            font-size: 19px;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+        .brand-meta {
+            display: block;
+            font-family: var(--mono);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+            font-size: 10.5px;
+            margin-top: 2px;
+        }
+        .topbar-nav {
+            display: flex;
+            gap: 22px;
+            font-family: var(--mono);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-size: 11px;
+        }
+        .topbar-nav a {
+            color: var(--muted);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            padding-bottom: 2px;
+            transition: color 0.18s, border-color 0.18s;
+        }
+        .topbar-nav a:hover, .topbar-nav a.active {
+            color: var(--ink);
+            border-bottom-color: var(--ink);
+        }
+
+        /* ── Article header ──────────────────────────────── */
+        .post-kicker {
+            font-family: var(--mono);
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+        h1 {
+            font-family: var(--serif);
+            font-size: 2.4rem;
+            line-height: 1.12;
+            letter-spacing: -0.018em;
+            margin: 0 0 0.35em;
+            font-weight: 400;
+            color: var(--ink);
+        }
+        .post-standfirst {
+            font-family: var(--serif);
+            font-size: 1.18rem;
+            line-height: 1.5;
+            color: var(--ink-2);
+            margin: 0 0 1.6em;
+            max-width: 56ch;
+        }
+
+        /* ── Stats strip ─────────────────────────────────── */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin: 36px 0 12px;
+        }
+        .stat {
+            padding: 14px 14px 12px;
+            border: 1px solid var(--rule);
+            border-radius: 8px;
+            background: var(--card);
+        }
+        .stat-num {
+            font-family: var(--serif);
+            font-size: 1.5rem;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+        .stat-label {
+            margin-top: 5px;
+            font-family: var(--mono);
+            font-size: 0.62rem;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--muted);
+            line-height: 1.4;
+        }
+
+        /* ── Article body ────────────────────────────────── */
+        article { margin-top: 48px; }
+        article h2 {
+            font-family: var(--serif);
+            font-size: 1.55rem;
+            font-weight: 400;
+            line-height: 1.25;
+            letter-spacing: -0.01em;
+            color: var(--ink);
+            margin: 2.2em 0 0.6em;
+        }
+        article h2:first-child { margin-top: 0; }
+        article p { margin: 0 0 1em; color: var(--ink-2); }
+        article a {
+            color: var(--ink);
+            text-decoration: underline;
+            text-decoration-color: var(--rule);
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+            transition: text-decoration-color 0.18s ease, color 0.18s ease;
+        }
+        article a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+        article code {
+            font-family: var(--mono);
+            font-size: 0.86em;
+            background: var(--rule-soft);
+            border-radius: 4px;
+            padding: 1px 5px;
+        }
+
+        article ul { list-style: none; padding: 0; margin: 0 0 1em; }
+        article ul > li {
+            position: relative; padding-left: 20px; margin-bottom: 0.6em;
+            color: var(--ink-2); line-height: 1.6;
+        }
+        article ul > li::before {
+            content: ""; position: absolute; left: 2px; top: 0.72em;
+            width: 7px; height: 1px; background: var(--muted-soft);
+        }
+        article strong { color: var(--ink); font-weight: 600; }
+        article em { font-style: italic; color: var(--ink); }
+
+        figure.diagram {
+            margin: 30px 0 34px;
+            padding: 24px 16px 16px;
+            border: 1px solid var(--rule);
+            border-radius: 10px;
+            background: #fff;
+        }
+        figure.diagram svg { width: 100%; height: auto; display: block; }
+        figure.diagram figcaption {
+            margin-top: 14px;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        /* ── Footer ───────────────────────────────────────── */
+        .colophon {
+            margin-top: 80px; padding-top: 28px;
+            border-top: 1px solid var(--rule);
+            font-size: 0.82rem; color: var(--muted-soft);
+            font-family: var(--mono);
+            text-transform: uppercase; letter-spacing: 0.08em;
+            display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+        }
+
+        /* ── Mobile ───────────────────────────────────────── */
+        @media (max-width: 640px) {
+            body { padding: 24px 22px 72px; }
+            h1 { font-size: 1.9rem; }
+            .topbar { margin-bottom: 36px; }
+            .topbar-nav { gap: 14px; font-size: 10.5px; }
+            .stats { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+    <script defer src="/analytics.js"></script>
+</head>
+<body>
+
+    <!-- ── Topbar (shared shell) ─────────────────────────── -->
+    <header class="topbar">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">D</span>
+            <span>
+                <span class="brand-name">Dragutin Oreški</span>
+                <span class="brand-meta">AI Engineer · Zagreb</span>
+            </span>
+        </a>
+        <nav class="topbar-nav">
+            <a href="/">Home</a>
+            <a href="/blog/" class="active">Blog</a>
+            <a href="/courses/ui-suputnik/">Courses</a>
+            <a href="/dragutin_oreski_cv.pdf">CV</a>
+        </nav>
+    </header>
+
+    <!-- ── Article header ────────────────────────────────── -->
+    <div class="post-kicker">
+        <span>May 31, 2026</span>
+        <span>Case study</span>
+        <span>8 min read</span>
+    </div>
+    <h1>Migrating 700+ chatbot dialogs off Infobip Answers with Claude Code</h1>
+    <p class="post-standfirst">
+        Days after Opus 4.8 shipped, I pointed <code>/goal</code> runs and dynamic agent workflows at a
+        3.1&nbsp;MB chatbot platform export. One weekend later: owned Python, 912 passing tests,
+        and zero dangling routes &mdash; with every fidelity claim adversarially verified.
+    </p>
+
+    <!-- ── Verified headline numbers ─────────────────────── -->
+    <div class="stats">
+        <div class="stat">
+            <div class="stat-num">700+</div>
+            <div class="stat-label">Dialogs migrated</div>
+        </div>
+        <div class="stat">
+            <div class="stat-num">~4,000</div>
+            <div class="stat-label">Nodes ported</div>
+        </div>
+        <div class="stat">
+            <div class="stat-num">912</div>
+            <div class="stat-label">Tests green</div>
+        </div>
+        <div class="stat">
+            <div class="stat-num">0</div>
+            <div class="stat-label">Dangling routes</div>
+        </div>
+        <div class="stat">
+            <div class="stat-num">~48h</div>
+            <div class="stat-label">Wall-clock time</div>
+        </div>
+    </div>
+
+    <!-- ── Article body ──────────────────────────────────── -->
+    <article>
+        <p>
+            When I joined the team, a WhatsApp health chatbot had already been running on
+            <a href="https://www.infobip.com/docs/answers">Infobip Answers</a>, a no-code visual flow
+            builder, for almost three years. It worked. But the only artifact the platform gives you
+            is a 3.1&nbsp;MB JSON export: no version control that means anything, no search, no tests,
+            and business logic trapped in JavaScript snippets capped at 5,000 characters each. I ran
+            into all of this within my first weeks. Migrating to owned code had been discussed before
+            and always dismissed as too expensive &mdash; the kind of problem that sits and waits.
+        </p>
+        <p>
+            Then, in the span of three weeks, Claude Code shipped two features that changed the
+            calculation: <a href="https://code.claude.com/docs/en/goal"><code>/goal</code></a>
+            (v2.1.139, May 12), an autonomous loop where a separate evaluator re-checks a finish
+            condition after every turn and keeps the agent working until it holds, and
+            <a href="https://code.claude.com/docs/en/workflows">dynamic workflows</a> (May 28),
+            script-orchestrated fan-out to dozens of background subagents. Opus 4.8 had just been
+            released on top of that. I wanted to know whether these could carry a real production job
+            or just look good in demos. So the waiting problem became the test case: the weekend of
+            May 29&ndash;31, I pointed all three at the export.
+        </p>
+        <p>
+            This post is for two audiences: people who want to get <em>off</em> Infobip Answers (the
+            anatomy and the recipe transfer directly), and people who want to understand what
+            <code>/goal</code> and dynamic workflows can handle in practice. The numbers in the strip
+            above are lightly rounded for publication but real &mdash; each reproducible from the repo,
+            and each checked by a separate agent that tried to falsify it.
+        </p>
+
+        <h2>What you're actually migrating</h2>
+        <p>
+            An Answers export is a JSON array of dialogs. Each dialog has elements of about ten types:
+            <code>GO_TO_DIALOG</code> (the routing graph), <code>SEND_MESSAGE</code>,
+            <code>EVALUATE_ATTRIBUTE</code> (branching), <code>API_CALL</code>, <code>CODING</code>
+            (embedded JavaScript &mdash; where the real logic hides), plus delays, user-input matchers,
+            and session control. This bot: <strong>over 700 dialogs, almost 4,000 elements, more than 1,500
+            inter-dialog routes</strong>. The 329 <code>CODING</code> snippets deduplicated to 110 unique ones (one
+            appears 112 times), and only 44 of those were trivial.
+        </p>
+        <p>
+            Two properties of the export shape the whole migration, and you should know them before you
+            start. First, <strong>attributes and keywords are numeric IDs with no names</strong> &mdash;
+            the export contains no name signal for the roughly 200 attribute IDs and 30 keyword IDs your branches
+            depend on. About 70% of the attribute names can be reverse-engineered from the export's
+            <code>PEOPLE_PERSON</code> mappings; keyword names don't appear anywhere, so plan to request
+            a name export from Infobip before you start. Second, <strong>order is semantics</strong>: branch rules are first-match-wins, and
+            almost half the elements jump to non-adjacent targets, so you cannot rely on fall-through.
+        </p>
+        <p>
+            The target was intentionally plain: a small deterministic state-machine engine
+            (~2,350 hand-written lines of Python) where each dialog is a declarative function, the
+            runtime suspends on user input, and sessions persist as JSON. No LLM anywhere in the runtime
+            &mdash; the bot's behaviour stays exactly as deterministic as it was on the platform.
+        </p>
+
+        <h2>The setup: build the checks before the autonomy</h2>
+        <p>
+            The single most important decision came before any autonomous run: <strong>never translate
+            JSON&rarr;Python directly, and never let a model guess</strong>. Concretely, that meant three
+            pieces of groundwork, built and tested by hand (with Claude, but supervised):
+        </p>
+        <ul>
+            <li><strong>A typed intermediate representation (IR).</strong> A pipeline extracts every
+                dialog into pydantic models that keep the original element verbatim alongside typed
+                fields. The IR &mdash; not the raw JSON, and not the Python &mdash; is the source of
+                truth that everything downstream is verified against.</li>
+            <li><strong>Registries keyed by numeric ID.</strong> Attributes become <code>attr_123</code>,
+                keywords <code>kw_456</code>. No name is ever guessed into a branch; an
+                <em>unknown-name ledger</em> tracks every unresolved ID instead.</li>
+            <li><strong>A 5-layer conformance harness</strong>: (1) the Python
+                dialog graph must be isomorphic to the IR graph, (2) every message string must match
+                exactly, (3) golden scenario traces must replay identically, (4) every one of the 1,500+ routes must
+                resolve with zero dangling targets, (5) any dialog branching on an unresolved ID is
+                flagged by the ledger, not silently passed.</li>
+        </ul>
+        <p>
+            With the harness in place, the work split cleanly: roughly 63% of
+            dialogs contain no complex logic and were <strong>scaffolded deterministically</strong> from
+            the IR &mdash; exact by construction, since a script can't mistranslate. Model judgment was
+            spent only where judgment was required: the 110 unique JavaScript snippets.
+        </p>
+
+        <figure class="diagram">
+            <svg viewBox="0 0 880 430" role="img" aria-label="Diagram of the migration approach: a JSON export is extracted to a typed IR, then split into a deterministic scaffold path and an agent port-and-verify path, both feeding the conformance harness, all inside a /goal loop.">
+                <defs>
+                    <marker id="arr" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+                        <path d="M0 0.5 L8.5 4.5 L0 8.5 z" fill="#a59c84"/>
+                    </marker>
+                </defs>
+
+                <!-- /goal loop boundary -->
+                <rect x="10" y="12" width="860" height="370" rx="14" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="6 5" opacity="0.55"/>
+                <text x="30" y="38" font-family="var(--mono)" font-size="10.5" letter-spacing="1" fill="var(--accent)">/GOAL LOOP &#183; EVALUATOR RE-CHECKS THE FINISH CONDITION AFTER EVERY TURN</text>
+
+                <!-- export -->
+                <rect x="36" y="156" width="158" height="74" rx="8" fill="var(--card)" stroke="var(--rule)"/>
+                <text x="115" y="184" text-anchor="middle" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">JSON export</text>
+                <text x="115" y="202" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--muted)">3.1 MB &#183; 700+ dialogs</text>
+                <text x="115" y="216" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--muted)">~4,000 elements</text>
+
+                <!-- typed IR -->
+                <rect x="240" y="156" width="140" height="74" rx="8" fill="var(--card)" stroke="var(--rule)"/>
+                <text x="310" y="188" text-anchor="middle" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Typed IR</text>
+                <text x="310" y="206" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--muted)">lossless &#183; verified</text>
+
+                <line x1="194" y1="193" x2="238" y2="193" stroke="#a59c84" stroke-width="1.3" marker-end="url(#arr)"/>
+
+                <!-- upper path: deterministic scaffold -->
+                <path d="M380 183 C 400 183, 400 97, 408 97 L 428 97" fill="none" stroke="#a59c84" stroke-width="1.3" marker-end="url(#arr)"/>
+                <rect x="430" y="60" width="190" height="74" rx="8" fill="var(--card)" stroke="var(--rule)"/>
+                <text x="525" y="88" text-anchor="middle" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Deterministic scaffold</text>
+                <text x="525" y="106" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--muted)">~63% of dialogs</text>
+                <text x="525" y="120" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--muted)">exact by construction</text>
+
+                <!-- lower path: port + skeptic -->
+                <path d="M380 203 C 400 203, 400 304, 408 304 L 428 304" fill="none" stroke="#a59c84" stroke-width="1.3" marker-end="url(#arr)"/>
+                <rect x="430" y="276" width="112" height="56" rx="8" fill="var(--card)" stroke="var(--rule)"/>
+                <text x="486" y="300" text-anchor="middle" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Port agent</text>
+                <text x="486" y="318" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--muted)">JS &#8594; Python</text>
+
+                <line x1="542" y1="304" x2="564" y2="304" stroke="#a59c84" stroke-width="1.3" marker-end="url(#arr)"/>
+
+                <rect x="566" y="276" width="124" height="56" rx="8" fill="var(--card)" stroke="var(--accent)" stroke-width="1.2"/>
+                <text x="628" y="300" text-anchor="middle" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Skeptic agent</text>
+                <text x="628" y="318" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="var(--accent)">tries to falsify</text>
+
+                <text x="560" y="360" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--muted)">pipeline() &#183; 110 snippets &#183; 44 agents &#183; ~10 min</text>
+
+                <!-- conformance harness -->
+                <rect x="716" y="150" width="140" height="86" rx="8" fill="var(--card)" stroke="var(--rule)"/>
+                <text x="786" y="178" text-anchor="middle" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Conformance</text>
+                <text x="786" y="194" text-anchor="middle" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">harness</text>
+                <text x="786" y="214" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--muted)">5 layers &#183; the proof</text>
+
+                <path d="M620 97 C 645 97, 645 178, 668 178 L 714 178" fill="none" stroke="#a59c84" stroke-width="1.3" marker-end="url(#arr)"/>
+                <path d="M628 276 C 628 240, 630 210, 660 210 L 714 210" fill="none" stroke="#a59c84" stroke-width="1.3" marker-end="url(#arr)"/>
+
+                <!-- result -->
+                <line x1="786" y1="236" x2="786" y2="328" stroke="#a59c84" stroke-width="1.3" marker-end="url(#arr)"/>
+                <text x="786" y="350" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="600" fill="var(--accent)">all dialogs green</text>
+                <text x="786" y="366" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--muted)">unknowns ledgered</text>
+            </svg>
+            <figcaption>The shape of the migration &mdash; deterministic where provable, agents where judgment lives, everything proven by the harness</figcaption>
+        </figure>
+
+        <h2>/goal: autonomy with a measurable finish line</h2>
+        <p>
+            <code>/goal</code> is mechanically simple: it wraps a session-scoped Stop hook. After every
+            turn, a small fast model (Haiku by default) evaluates your condition against what Claude has
+            surfaced; if it fails, Claude starts another turn with the evaluator's reasoning as guidance,
+            instead of returning control to you. The detail that matters: <strong>the evaluator cannot
+            call tools</strong>. It judges only what's already in the transcript.
+        </p>
+        <p>
+            That one constraint dictates how you write conditions. A vague goal ("migrate the bot")
+            gives the evaluator nothing to check. A measurable one does:
+        </p>
+        <p>
+            <em>&ldquo;Every dialog migrated and behaviourally green on the conformance harness; full
+            test suite passing; zero dangling routes &mdash; with the counts printed in the
+            transcript.&rdquo;</em>
+        </p>
+        <p>
+            The final clause is the important part: the run must <em>surface its own evidence</em>. Every wave of
+            work ended by re-running the harness and printing the scoreboard, so the tool-less evaluator
+            had real numbers to judge. The migration took three <code>/goal</code> runs: Phase&nbsp;1
+            owned the logic (every dialog, ~24 hours wall-clock), Phase&nbsp;2 owned the I/O
+            (production messaging adapters, mock-first, with the simulator path byte-identical), and a
+            short Phase&nbsp;3 produced the handoff docs. Without <code>/goal</code>, someone babysits
+            hundreds of turns of "continue". With it, the loop closes itself &mdash; against a proof,
+            not against the model's own opinion that it's done.
+        </p>
+
+        <h2>Dynamic workflows: fan out only where judgment lives</h2>
+        <p>
+            Dynamic workflows move orchestration out of the conversation: Claude writes a JavaScript
+            script that spawns background subagents with <code>agent()</code>, streams items through
+            stages with <code>pipeline()</code>, and keeps intermediate results in script variables
+            instead of chat context. Inside the <code>/goal</code> runs, three fan-outs did the heavy
+            lifting:
+        </p>
+        <ul>
+            <li><strong>The CODING port</strong> &mdash; a two-stage pipeline over the 110 unique
+                JavaScript snippets: one agent ports a snippet to Python, a <em>different</em> agent
+                adversarially verifies the port by executing both sides and comparing traces. One file
+                per snippet, so parallel agents never touch the same file.
+                <strong>44 agents, ~1.55M tokens, ~10 minutes.</strong></li>
+            <li><strong>Acceptance transcripts</strong> &mdash; author&rarr;verify pipeline over the key
+                user flows: 16 agents, ~65 seconds, 8/8 transcripts kept.</li>
+            <li><strong>An adversarial fidelity panel</strong> &mdash; five agents, each handed one
+                claim about the migration and told to <em>falsify</em> it by running code. Three claims
+                held, one was a wording nit &mdash; and one probe found a genuinely severe bug
+                (next section).</li>
+        </ul>
+        <p>
+            The pattern across all three is the same and is the part I'd reuse anywhere:
+            <strong>the agent that did the work never gets to declare it correct.</strong>
+        </p>
+
+        <h2>What adversarial verification caught</h2>
+        <p>
+            This is the section that should decide whether you trust the approach, because every bug
+            below would have shipped silently in a naive "transpile it" migration &mdash; and none was
+            found by the agent that wrote the code.
+        </p>
+        <ul>
+            <li><strong>Six JS&harr;Python coercion traps</strong>, caught by the port verifiers and each
+                reproduced in Node: an empty array is truthy in JavaScript but falsy in Python (a branch
+                silently skipped); <code>toLocaleDateString</code> zero-pads day and month where the
+                naive port didn't; Python's regex <code>$</code> matches before a trailing newline while
+                JavaScript's doesn't; and JS loose <code>x != false</code> is false for <code>0</code>
+                and <code>""</code>, where the port's <code>is not False</code> was true.</li>
+            <li><strong><code>JSON.parse(null)</code> semantics</strong>: JavaScript returns
+                <code>null</code>; Python's <code>json.loads(None)</code> raises. Eight ports crashed on
+                unset attributes, poisoning every dialog routed through them.</li>
+            <li><strong>An engine-level entry bug</strong>: jumps between dialogs entered at the first
+                declared element, but the platform enters at the dialog's designated start element
+                &mdash; which differs for roughly a third of the dialogs.</li>
+            <li><strong>The most serious one: a high-severity button inversion.</strong> The first
+                implementation mapped button postbacks to keywords <em>positionally</em>. The skeptic
+                panel found a dialog whose buttons render <code>[no, yes]</code> while its rules are
+                ordered <code>[yes, no]</code> &mdash; so a user tapping &ldquo;I don't have a
+                monitor&rdquo; would have been routed down the <em>has-monitor</em> branch of a health
+                conversation. The fix paired postbacks by global majority across the whole bot
+                (97-vs-1 and 90-vs-1 evidence), with a regression test named after the lesson.</li>
+        </ul>
+
+        <h2>How it ended</h2>
+        <p>
+            Every dialog is behaviourally green on the four mechanical layers: structure, message
+            text, golden traces, routing. The full suite is 912 passing tests over 725 snapshot
+            artifacts. But only about 45% are <em>fully</em> green &mdash; the rest branch on
+            numeric IDs whose names the export simply doesn't contain, and they stay flagged in the
+            ledger until the platform's name export fills them in. That two-tier result is deliberate.
+            The honest claim is &ldquo;provably identical, with the unknowns surfaced&rdquo;, not a
+            fake 100% built on guessed names.
+        </p>
+        <p>
+            Total model spend across the three big workflow fan-outs was roughly 2.1M tokens &mdash; on
+            the order of a weekend's subscription usage, against a migration that had been "too
+            expensive" for almost three years.
+        </p>
+
+        <h2>Lessons learned</h2>
+        <ul>
+            <li><strong>Autonomy without a proof oracle is just fast guessing.</strong> The conformance
+                harness was built and trusted <em>before</em> the first <code>/goal</code> run. Everything
+                else follows from having a check the agent can't argue with.</li>
+            <li><strong>Write <code>/goal</code> conditions like assertions, and make the run print its
+                evidence.</strong> The evaluator can't call tools &mdash; if the counts aren't in the
+                transcript, they don't exist.</li>
+            <li><strong>Be deterministic wherever the transform is provable.</strong> Scripts scaffolded
+                63% of the work exactly; the model was reserved for the 110 places that needed
+                judgment.</li>
+            <li><strong>Verification must be a different agent than the author.</strong> Every bug listed
+                above was caught by a verifier or a skeptic, zero by the agent that wrote the code.
+                Budget for it: verification roughly doubled agent count and was worth it every time.</li>
+            <li><strong>Never guess a name into a branch.</strong> IDs stay IDs until a real source
+                resolves them. A ledger of honest unknowns beats a clean-looking lie.</li>
+            <li><strong>Shape the work so agents can't collide.</strong> One file per snippet, pipelines
+                over barriers, durable state in files and registries instead of chat context.</li>
+            <li><strong>The new features held.</strong> Days after release, <code>/goal</code> +
+                workflows + Opus 4.8 carried a real production migration end-to-end. The caveats are
+                real but minor: workflows are a research preview, runs pause on permission prompts, and
+                you still want a human reading the assumptions log between phases.</li>
+        </ul>
+        <p>
+            If you're sitting on an Answers bot &mdash; or any no-code platform whose only export is a
+            blob &mdash; the recipe is repeatable: extract a typed IR, build the conformance harness,
+            scaffold what's provable, fan out judgment with adversarial verification, and let
+            <code>/goal</code> close the loop against the checks. For this migration the missing piece
+            was never motivation; it was tooling. In May the tooling became good enough.
+        </p>
+    </article>
+
+    <footer class="colophon">
+        <span>Dragutin Oreški</span>
+        <span>Anonymous analytics · no session replay</span>
+        <span>Zagreb &middot; Last updated June 2026</span>
+    </footer>
+
+</body>
+</html>

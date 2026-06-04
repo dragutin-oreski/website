@@ -12,20 +12,28 @@ Agent-readable overview: https://dragutinoreski.com/llms.txt
 - GitHub: https://github.com/dragutin-oreski
 - LinkedIn: https://www.linkedin.com/in/dragutinoreski
 - CV: https://dragutinoreski.com/dragutin_oreski_cv.pdf
+- Blog: https://dragutinoreski.com/blog/
 
 ## Current Focus
 
-- Setting up OpenClaw as a personal assistant for everyday research, planning, and coding.
-- Building a private version around locally hosted models where sensitive context does not have to leave the machine.
-- Experimenting with internet-capable agents that can browse, verify sources, and return useful context.
+- Proactive medicine: care that reaches out before symptoms do, instead of waiting for the next appointment.
+- Keeping clinical AI auditable: deterministic rules decide what and when; the LLM only shapes how it's said.
+- Replacing no-code health flows with versioned, tested code.
 
 ## Current Work
 
-- Lead AI Engineer at QED Code since December 2024, working on SEERai by Galorath Incorporated.
+- Founding Engineer at MEGI Health since June 2026, building AI for proactive maternal and cardiovascular care.
 - Lecturer at Algebra Bernays in April 2026 for a 60-hour course on AI benefits and risks.
-- Created UI Suputnik as a companion for Algebra Bernays students to revisit AI concepts and practice between lectures.
+- Wrote up the Infobip Answers → Python migration on the blog: https://dragutinoreski.com/blog/migrating-off-infobip-answers/
 
 ## Experience
+
+### MEGI Health
+
+- Role: Founding Engineer.
+- Dates: June 2026 to present.
+- Work: Building AI for proactive maternal and cardiovascular care; migrated the WhatsApp delivery layer off Infobip Answers into owned, test-covered Python; working on LLM-driven patient conversations bounded by deterministic clinical rules.
+- Site: https://megi.ai
 
 ### Algebra Bernays
 
@@ -37,8 +45,8 @@ Agent-readable overview: https://dragutinoreski.com/llms.txt
 ### QED Code
 
 - Role: Lead AI Engineer.
-- Dates: December 2024 to present.
-- Work: Working exclusively on SEERai by Galorath Incorporated through QED Code.
+- Dates: December 2024 to June 2026.
+- Work: Worked exclusively on SEERai by Galorath Incorporated through QED Code.
 - Recognition: SEERai was named 2025 Global AI Awards Best of Category in Agentic AI: https://www.globalaiaward.com/winners?y=2025
 - Public details on the site mention LangGraph multi-agent systems, private RAG platforms, self-hosted Llama optimization, Langfuse observability, and DeepEval evaluation.
 

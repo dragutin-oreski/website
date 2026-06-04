@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog · Dragutin Oreški</title>
+    <meta name="description" content="Notes on building AI systems: agent workflows, migrations, evaluation, and what actually holds up in production.">
+    <link rel="canonical" href="https://dragutinoreski.com/blog/">
+    <link rel="alternate" type="text/markdown" href="https://dragutinoreski.com/blog/index.html.md" title="Markdown version">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Blog",
+                "@id": "https://dragutinoreski.com/blog/#blog",
+                "url": "https://dragutinoreski.com/blog/",
+                "name": "Dragutin Oreški - Blog",
+                "description": "Notes on building AI systems: agent workflows, migrations, evaluation, and what actually holds up in production.",
+                "inLanguage": "en",
+                "author": {
+                    "@id": "https://dragutinoreski.com/#person"
+                },
+                "isPartOf": {
+                    "@id": "https://dragutinoreski.com/#website"
+                },
+                "blogPost": [
+                    {
+                        "@id": "https://dragutinoreski.com/blog/migrating-off-infobip-answers/#post"
+                    }
+                ]
+            },
+            {
+                "@type": "Person",
+                "@id": "https://dragutinoreski.com/#person",
+                "name": "Dragutin Oreški",
+                "url": "https://dragutinoreski.com/",
+                "sameAs": [
+                    "https://github.com/dragutin-oreski",
+                    "https://www.linkedin.com/in/dragutinoreski"
+                ]
+            },
+            {
+                "@type": "WebSite",
+                "@id": "https://dragutinoreski.com/#website",
+                "url": "https://dragutinoreski.com/",
+                "name": "Dragutin Oreški"
+            }
+        ]
+    }
+    </script>
+    <style>
+        /* ── Shared design tokens (mirrors tokens.css) ──────── */
+        :root {
+            --serif: "Source Serif 4", "Iowan Old Style", "Charter", Georgia, serif;
+            --sans:  "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            --mono:  "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+            --ink:        #1a1814;
+            --ink-2:      #3a352c;
+            --muted:      #6f6754;
+            --muted-soft: #a59c84;
+
+            --paper:      #ffffff;
+            --card:       #fbf7ec;
+
+            --rule:       #e6dfcf;
+            --rule-soft:  #f0eadc;
+
+            --accent:      oklch(0.55 0.10 65);
+            --accent-soft: oklch(0.92 0.04 70);
+            --accent-wash: #efe3c7;
+
+            --col-narrow: 760px;
+        }
+
+        * { box-sizing: border-box; }
+        html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+        body {
+            font-family: var(--sans);
+            font-size: 16px;
+            line-height: 1.6;
+            max-width: var(--col-narrow);
+            margin: 0 auto;
+            padding: 32px 28px 96px;
+            background: var(--paper);
+            color: var(--ink);
+            text-rendering: optimizeLegibility;
+        }
+
+        /* ── Topbar (shared shell) ──────────────────────────── */
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--rule);
+            margin-bottom: 56px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            color: inherit;
+        }
+        .brand-mark {
+            display: inline-grid;
+            place-items: center;
+            width: 38px; height: 38px;
+            border: 1.5px solid var(--ink);
+            border-radius: 50%;
+            background: var(--card);
+            font-family: var(--serif);
+            font-size: 19px;
+            font-style: italic;
+        }
+        .brand-name {
+            display: block;
+            font-family: var(--serif);
+            font-size: 19px;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+        .brand-meta {
+            display: block;
+            font-family: var(--mono);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+            font-size: 10.5px;
+            margin-top: 2px;
+        }
+        .topbar-nav {
+            display: flex;
+            gap: 22px;
+            font-family: var(--mono);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-size: 11px;
+        }
+        .topbar-nav a {
+            color: var(--muted);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            padding-bottom: 2px;
+            transition: color 0.18s, border-color 0.18s;
+        }
+        .topbar-nav a:hover, .topbar-nav a.active {
+            color: var(--ink);
+            border-bottom-color: var(--ink);
+        }
+
+        h1 {
+            font-family: var(--serif);
+            font-size: 2.6rem;
+            line-height: 1.05;
+            letter-spacing: -0.018em;
+            margin: 0 0 0.15em;
+            font-weight: 400;
+            color: var(--ink);
+        }
+        .blog-sub {
+            font-size: 1.05rem;
+            color: var(--muted);
+            font-weight: 400;
+            letter-spacing: 0.01em;
+            margin: 0 0 1em;
+            max-width: 52ch;
+        }
+
+        a {
+            color: var(--ink);
+            text-decoration: underline;
+            text-decoration-color: var(--rule);
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+            transition: text-decoration-color 0.18s ease, color 0.18s ease;
+        }
+        a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+        /* ── Post list ────────────────────────────────────── */
+        .posts { list-style: none; margin: 56px 0 0; padding: 0; }
+        .posts > li { border-top: 1px solid var(--rule); }
+        .posts > li:last-child { border-bottom: 1px solid var(--rule); }
+        .post-link {
+            display: block;
+            padding: 26px 4px;
+            text-decoration: none;
+            color: inherit;
+            transition: background 0.18s ease;
+        }
+        .post-link:hover { background: var(--card); color: inherit; }
+        .post-meta {
+            font-family: var(--mono);
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .post-title {
+            font-family: var(--serif);
+            font-size: 1.45rem;
+            line-height: 1.25;
+            color: var(--ink);
+            margin: 8px 0 6px;
+            transition: color 0.18s ease;
+        }
+        .post-link:hover .post-title { color: var(--accent); }
+        .post-teaser {
+            font-size: 0.95rem;
+            color: var(--ink-2);
+            margin: 0;
+            max-width: 60ch;
+        }
+
+        /* ── Footer ───────────────────────────────────────── */
+        .colophon {
+            margin-top: 80px; padding-top: 28px;
+            border-top: 1px solid var(--rule);
+            font-size: 0.82rem; color: var(--muted-soft);
+            font-family: var(--mono);
+            text-transform: uppercase; letter-spacing: 0.08em;
+            display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+        }
+
+        /* ── Mobile ───────────────────────────────────────── */
+        @media (max-width: 640px) {
+            body { padding: 24px 22px 72px; }
+            h1 { font-size: 2.1rem; }
+            .topbar { margin-bottom: 36px; }
+            .topbar-nav { gap: 14px; font-size: 10.5px; }
+            .posts { margin-top: 40px; }
+        }
+    </style>
+    <script defer src="/analytics.js"></script>
+</head>
+<body>
+
+    <!-- ── Topbar (shared shell) ─────────────────────────── -->
+    <header class="topbar">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">D</span>
+            <span>
+                <span class="brand-name">Dragutin Oreški</span>
+                <span class="brand-meta">AI Engineer · Zagreb</span>
+            </span>
+        </a>
+        <nav class="topbar-nav">
+            <a href="/">Home</a>
+            <a href="/blog/" class="active">Blog</a>
+            <a href="/courses/ui-suputnik/">Courses</a>
+            <a href="/dragutin_oreski_cv.pdf">CV</a>
+        </nav>
+    </header>
+
+    <!-- ── Blog header ───────────────────────────────────── -->
+    <h1>Blog</h1>
+    <p class="blog-sub">Notes on building AI systems &mdash; agent workflows, migrations, evaluation, and what actually holds up in production.</p>
+
+    <!-- ── Posts ─────────────────────────────────────────── -->
+    <ul class="posts">
+        <li>
+            <a class="post-link" href="migrating-off-infobip-answers/">
+                <div class="post-meta">
+                    <span>May 2026</span>
+                    <span>Case study</span>
+                </div>
+                <div class="post-title">Migrating 700+ chatbot dialogs off Infobip Answers with Claude Code</div>
+                <p class="post-teaser">How /goal runs and dynamic agent workflows on Opus 4.8 &mdash; days after release &mdash; turned a 3.1&nbsp;MB platform export into owned, tested Python over one weekend.</p>
+            </a>
+        </li>
+    </ul>
+
+    <footer class="colophon">
+        <span>Dragutin Oreški</span>
+        <span>Anonymous analytics · no session replay</span>
+        <span>Zagreb &middot; Last updated June 2026</span>
+    </footer>
+
+</body>
+</html>
