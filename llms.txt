@@ -30,16 +30,19 @@ This site is concise on purpose. For agents: prefer the primary pages below over
 - GitHub: https://github.com/dragutin-oreski
 - LinkedIn: https://www.linkedin.com/in/dragutinoreski
 
-## Current Work
+## Current and Recent Work
 
-- Founding Engineer at MEGI Health since June 2026, building AI for proactive maternal and cardiovascular care.
-- Lecturer at Algebra Bernays in April 2026 for a 60-hour course on AI benefits and risks.
+- Founding Engineer at MEGI Health since May 2026, building AI for proactive maternal and cardiovascular care.
+- June 2026: Built Themis, our clinical evaluation benchmark—a Python LLM-judge harness with gate logic, frozen baselines, and HTML reports, running black-box over a live server across ~330 judged cases.
+- July 2026: Called no-go on a candidate model migration: three benchmark replicates against a frozen baseline, with the judge held constant, showed flat-or-better headline quality but two stable per-case regressions and an over-escalation style shift.
+- Lecturer at Algebra Bernays from April to July 2026 for a 60-hour course on AI benefits and risks.
 - Currently exploring proactive medicine: care that reaches out before symptoms do, clinical AI kept auditable by deterministic rules, and replacing no-code health flows with versioned, tested code.
 
 ## Experience Snapshot
 
-- MEGI Health: Founding Engineer, June 2026 to present. Building AI for proactive maternal and cardiovascular care; migrated the WhatsApp delivery layer off Infobip Answers into owned, test-covered Python.
-- QED Code: Lead AI Engineer, December 2024 to June 2026. Worked exclusively on SEERai by Galorath Incorporated through QED Code; SEERai was named 2025 Global AI Awards Best of Category in Agentic AI.
+- MEGI Health: Founding Engineer, May 2026 to present. Building AI for proactive maternal and cardiovascular care; migrated the WhatsApp delivery layer off Infobip Answers into owned, test-covered Python; built Themis, a black-box clinical LLM benchmark with ~330 judged cases, frozen baselines, gate logic, and HTML reports.
+- Algebra Bernays: Lecturer, April to July 2026. Delivered a 60-hour course on practical AI foundations, risks, ethics, and responsible adoption.
+- QED Code: Lead AI Engineer, December 2024 to May 2026. Worked exclusively on SEERai by Galorath Incorporated through QED Code; SEERai was named 2025 Global AI Awards Best of Category in Agentic AI.
 - Freelancer / Upwork: AI Engineer, March 2024 to December 2024, building custom RAG and multi-agent systems.
 - Upp Agency: Co-founder, September 2023 to March 2024, focused on AI and data engineering.
 - CIAL Dun & Bradstreet: Data Engineer / Scientist, August 2017 to September 2023, working on distributed ELT pipelines and NLP solutions.

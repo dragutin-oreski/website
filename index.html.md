@@ -1,6 +1,6 @@
 # Dragutin Oreški
 
-> AI Engineer in Zagreb building data-driven AI systems, private/local agents, RAG, multi-agent workflows, and practical AI learning materials.
+> AI Engineer in Zagreb building data-driven AI systems, LLM evaluation frameworks, private/local agents, RAG, multi-agent workflows, and practical AI learning materials.
 
 Canonical page: https://dragutinoreski.com/
 
@@ -19,11 +19,14 @@ Agent-readable overview: https://dragutinoreski.com/llms.txt
 - Proactive medicine: care that reaches out before symptoms do, instead of waiting for the next appointment.
 - Keeping clinical AI auditable: deterministic rules decide what and when; the LLM only shapes how it's said.
 - Replacing no-code health flows with versioned, tested code.
+- Evaluating LLM changes against frozen baselines and making go/no-go decisions from stable per-case evidence, not headline averages.
 
-## Current Work
+## Current and Recent Work
 
-- Founding Engineer at MEGI Health since June 2026, building AI for proactive maternal and cardiovascular care.
-- Lecturer at Algebra Bernays in April 2026 for a 60-hour course on AI benefits and risks.
+- Founding Engineer at MEGI Health since May 2026, building AI for proactive maternal and cardiovascular care.
+- June 2026: Built Themis, our clinical evaluation benchmark—a Python LLM-judge harness with gate logic, frozen baselines, and HTML reports, running black-box over a live server across ~330 judged cases.
+- July 2026: Called no-go on a candidate model migration: three benchmark replicates against a frozen baseline, with the judge held constant, showed flat-or-better headline quality but two stable per-case regressions and an over-escalation style shift.
+- Lecturer at Algebra Bernays from April to July 2026 for a 60-hour course on AI benefits and risks.
 - Wrote up the Infobip Answers → Python migration on the blog: https://dragutinoreski.com/blog/migrating-off-infobip-answers/
 
 ## Experience
@@ -31,21 +34,21 @@ Agent-readable overview: https://dragutinoreski.com/llms.txt
 ### MEGI Health
 
 - Role: Founding Engineer.
-- Dates: June 2026 to present.
-- Work: Building AI for proactive maternal and cardiovascular care; migrated the WhatsApp delivery layer off Infobip Answers into owned, test-covered Python; working on LLM-driven patient conversations bounded by deterministic clinical rules.
+- Dates: May 2026 to present.
+- Work: Building AI for proactive maternal and cardiovascular care; migrated the WhatsApp delivery layer off Infobip Answers into owned, test-covered Python; built Themis, a black-box clinical LLM benchmark with ~330 judged cases, frozen baselines, gate logic, and HTML reports; working on LLM-driven patient conversations bounded by deterministic clinical rules.
 - Site: https://megi.ai
 
 ### Algebra Bernays
 
 - Role: Lecturer, 60-hour AI benefits and risks course.
-- Date: April 2026.
-- Work: Teaching AI, machine learning, and deep learning concepts through guided demos and practical exercises; connecting data preparation, model workflows, and open-source tools with business use cases; covering risks, ethics, and responsible adoption.
+- Dates: April to July 2026.
+- Work: Taught AI, machine learning, and deep learning concepts through guided demos and practical exercises; connected data preparation, model workflows, and open-source tools with business use cases; covered risks, ethics, and responsible adoption.
 - Course companion: https://dragutinoreski.com/courses/ui-suputnik/
 
 ### QED Code
 
 - Role: Lead AI Engineer.
-- Dates: December 2024 to June 2026.
+- Dates: December 2024 to May 2026.
 - Work: Worked exclusively on SEERai by Galorath Incorporated through QED Code.
 - Recognition: SEERai was named 2025 Global AI Awards Best of Category in Agentic AI: https://www.globalaiaward.com/winners?y=2025
 - Public details on the site mention LangGraph multi-agent systems, private RAG platforms, self-hosted Llama optimization, Langfuse observability, and DeepEval evaluation.

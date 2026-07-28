@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dragutin Oreški</title>
-    <meta name="description" content="Dragutin Oreški is an AI Engineer in Zagreb building data-driven AI systems, RAG, agent workflows, and practical AI learning materials.">
+    <meta name="description" content="Dragutin Oreški is an AI Engineer in Zagreb building data-driven AI systems, evaluation frameworks, RAG, agent workflows, and practical AI learning materials.">
     <link rel="canonical" href="https://dragutinoreski.com/">
     <link rel="alternate" type="text/plain" href="https://dragutinoreski.com/llms.txt" title="LLMs.txt">
     <link rel="alternate" type="text/markdown" href="https://dragutinoreski.com/index.html.md" title="Markdown version">
@@ -34,6 +34,7 @@
                 ],
                 "knowsAbout": [
                     "AI agents",
+                    "LLM evaluation and benchmarking",
                     "RAG",
                     "multi-agent systems",
                     "LLM observability",
@@ -705,18 +706,30 @@
         <h3>Timeline</h3>
         <ul class="now-list" id="nowList">
             <li class="current">
+                <span class="now-month">Jul 2026</span>
+                <div class="body">
+                    Called <strong>no-go on a candidate model migration</strong>: three benchmark replicates against a frozen baseline, with the judge held constant, showed flat-or-better headline quality but two stable per-case regressions and an over-escalation style shift.
+                </div>
+            </li>
+            <li>
+                <span class="now-month">Jun 2026</span>
+                <div class="body">
+                    Built <strong>Themis, our clinical evaluation benchmark</strong>: a Python LLM-judge harness with gate logic, frozen baselines, and HTML reports, running black-box over a live server across ~330 judged cases.
+                </div>
+            </li>
+            <li>
                 <span class="now-month">May 2026</span>
                 <div class="body">
                     Migrated a WhatsApp health chatbot off <strong>Infobip Answers</strong> to Python with Claude Code&rsquo;s <strong>/goal and dynamic workflows</strong> &mdash; <a href="blog/migrating-off-infobip-answers/">written up on the blog</a>.
                 </div>
             </li>
-            <li>
+            <li class="hidden-month">
                 <span class="now-month">Apr 2026</span>
                 <div class="body">
                     Created <a href="courses/ui-suputnik/index.html"><strong>UI Suputnik</strong></a> as a companion for my Algebra Bernays students, helping them revisit AI concepts and practice between lectures.
                 </div>
             </li>
-            <li>
+            <li class="hidden-month">
                 <span class="now-month">Mar 2026</span>
                 <div class="body">
                     Set up reusable <strong>skills that automate ETL work</strong> we previously had to do by hand &mdash; turning recurring data wrangling into one-shot agent calls.
@@ -789,7 +802,7 @@
         <h3>Work</h3>
         <ul class="work">
             <li class="current">
-                <span class="range"><span class="dates date-single">Jun 2026</span></span>
+                <span class="range"><span class="dates date-single">May 2026</span></span>
                 <div class="job-header">
                     <img src="img/logos/megi_logo.png" alt="MEGI Health logo" class="company-logo">
                     <div class="job-content">
@@ -801,13 +814,14 @@
                     <summary>Building AI for proactive maternal and cardiovascular care.</summary>
                     <ul class="detail-list">
                         <li>Migrated the WhatsApp delivery layer off <strong>Infobip Answers</strong> into owned, test-covered Python &mdash; <a href="blog/migrating-off-infobip-answers/">the write-up</a>.</li>
+                        <li>Built <strong>Themis</strong>, a black-box clinical LLM benchmark with ~330 judged cases, frozen baselines, gate logic, and HTML reports.</li>
                         <li>Working on <strong>LLM-driven patient conversations</strong> bounded by deterministic clinical rules.</li>
                     </ul>
                 </details>
             </li>
 
-            <li class="current">
-                <span class="range"><span class="dates date-single">Apr 2026</span></span>
+            <li>
+                <span class="range"><span class="dates date-range"><span class="date-start">Apr 2026</span><span class="range-dash">&ndash;</span><span class="date-end">Jul 2026</span></span></span>
                 <div class="job-header">
                     <img src="img/logos/algebra-symbol.svg" alt="Algebra Bernays logo" class="company-logo">
                     <div class="job-content">
@@ -817,17 +831,17 @@
                     </div>
                 </div>
                 <details>
-                    <summary>Lecturing on practical AI foundations for business decision-making.</summary>
+                    <summary>Lectured on practical AI foundations for business decision-making.</summary>
                     <ul class="detail-list">
-                        <li>Teaching AI, machine learning, and deep learning concepts through guided demos and practical exercises.</li>
-                        <li>Connecting data preparation, model workflows, and open-source tools with real business use cases.</li>
-                        <li>Covering risks, ethics, and responsible adoption alongside the technical foundations.</li>
+                        <li>Taught AI, machine learning, and deep learning concepts through guided demos and practical exercises.</li>
+                        <li>Connected data preparation, model workflows, and open-source tools with real business use cases.</li>
+                        <li>Covered risks, ethics, and responsible adoption alongside the technical foundations.</li>
                     </ul>
                 </details>
             </li>
 
             <li>
-                <span class="range"><span class="dates date-range"><span class="date-start">Dec 2024</span><span class="range-dash">&ndash;</span><span class="date-end">Jun 2026</span></span></span>
+                <span class="range"><span class="dates date-range"><span class="date-start">Dec 2024</span><span class="range-dash">&ndash;</span><span class="date-end">May 2026</span></span></span>
                 <div class="job-header">
                     <img src="img/logos/qed_logo.jpg" alt="QED Code logo" class="company-logo">
                     <div class="job-content">
@@ -948,7 +962,7 @@
     <footer class="colophon">
         <span>Dragutin Oreški</span>
         <span>Anonymous analytics · no session replay</span>
-        <span>Zagreb &middot; Last updated June 2026</span>
+        <span>Zagreb &middot; Last updated July 2026</span>
     </footer>
 
 </body>
