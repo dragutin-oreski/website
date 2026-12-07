@@ -93,7 +93,7 @@ Digital health for pregnant women, new mothers and people with heart conditions.
 ## Volunteering
 
 - Croatian Coaching Association (https://huc.hr/), 2020–2022: board member.
-- SKAC Palma (https://www.skac.hr/): board member of the Jesuit-run student centre in Zagreb.
+- SKAC Palma (https://www.skac.hr/), 2020: board member of the Jesuit-run student centre in Zagreb.
 - eSTUDENT (https://estudent.hr/), 2011–2016: board member of Croatia's most active student organisation (400+ members).
 - EESTEC (https://eestec.net/), 2011–2018: board and supervisory board member, trainer.
 
