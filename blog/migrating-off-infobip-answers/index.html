@@ -297,6 +297,12 @@
             .topbar-nav { gap: 14px; font-size: 10.5px; }
             .stats { grid-template-columns: repeat(2, 1fr); }
         }
+        .ai-note {
+            margin: 0 0 22px; padding: 10px 14px;
+            border-left: 2px solid var(--accent); background: var(--rule-soft);
+            color: var(--muted); font-size: 14px; line-height: 1.5;
+        }
+        .ai-note strong { color: var(--ink); font-weight: 600; }
     </style>
     <script defer src="/analytics.js"></script>
 </head>
@@ -325,6 +331,7 @@
         <span>Case study</span>
         <span>8 min read</span>
     </div>
+    <p class="ai-note"><strong>Written with AI.</strong> Claude drafted this post from my work notes, and I checked it. Without that help, it would have stayed in my notes.</p>
     <h1>Migrating 700+ chatbot dialogs off Infobip Answers with Claude Code</h1>
     <p class="post-standfirst">
         Days after Opus 4.8 shipped, I pointed <code>/goal</code> runs and dynamic agent workflows at a

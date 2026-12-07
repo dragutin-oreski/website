@@ -7,6 +7,8 @@ Canonical page: https://dragutinoreski.com/blog/claude-on-a-real-phone/
 - Date: December 7, 2026
 - Author: Dragutin Oreški (https://dragutinoreski.com/)
 
+_Written with AI. Claude drafted this post from my work notes, and I checked it. Without that help, it would have stayed in my notes._
+
 ## At a glance
 
 - 2 real phones: Android and iPhone

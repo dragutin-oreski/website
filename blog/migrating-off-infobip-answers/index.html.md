@@ -7,6 +7,8 @@ Canonical page: https://dragutinoreski.com/blog/migrating-off-infobip-answers/
 - Date: May 31, 2026
 - Author: Dragutin Oreški (https://dragutinoreski.com/)
 
+_Written with AI. Claude drafted this post from my work notes, and I checked it. Without that help, it would have stayed in my notes._
+
 ## Headline numbers
 
 - 700+ dialogs migrated

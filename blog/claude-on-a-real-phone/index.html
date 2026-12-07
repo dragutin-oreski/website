@@ -298,6 +298,12 @@
             .topbar-nav { gap: 14px; font-size: 10.5px; }
             .stats { grid-template-columns: repeat(2, 1fr); }
         }
+        .ai-note {
+            margin: 0 0 22px; padding: 10px 14px;
+            border-left: 2px solid var(--accent); background: var(--rule-soft);
+            color: var(--muted); font-size: 14px; line-height: 1.5;
+        }
+        .ai-note strong { color: var(--ink); font-weight: 600; }
     </style>
     <script defer src="/analytics.js"></script>
 </head>
@@ -326,6 +332,7 @@
         <span>Field notes</span>
         <span>7 min read</span>
     </div>
+    <p class="ai-note"><strong>Written with AI.</strong> Claude drafted this post from my work notes, and I checked it. Without that help, it would have stayed in my notes.</p>
     <h1>Giving Claude a real phone</h1>
     <p class="post-standfirst">
         Coding agents write mobile code blind: they can build it and unit-test it, but they never
