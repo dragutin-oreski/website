@@ -59,7 +59,9 @@
     if (normalized.indexOf("github.com") !== -1) return "github";
     if (normalized.indexOf("linkedin.com") !== -1) return "linkedin";
     if (normalized.indexOf("mailto:") === 0) return "email";
+    if (normalized.indexOf("dragutin_oreski_cv_detailed.pdf") !== -1) return "cv_detailed";
     if (normalized.indexOf("dragutin_oreski_cv.pdf") !== -1) return "cv";
+    if (/(^|\/)cv\/?$/.test(normalized)) return "cv_page";
     if (normalized.indexOf("courses/ui-suputnik") !== -1 || label.indexOf("ui suputnik") !== -1) return "ui_suputnik";
     if (normalized.indexOf("strategy.dragutinoreski.com") !== -1 || label.indexOf("strategy") !== -1) return "strategy_analyzer";
     return "";

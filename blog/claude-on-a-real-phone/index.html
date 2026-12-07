@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giving Claude a real phone · Dragutin Oreški</title>
+    <meta name="description" content="How I closed the development loop for coding agents on mobile: Claude installs its own builds on a real Android phone and iPhone, tries them, and films the release video.">
+    <link rel="canonical" href="https://dragutinoreski.com/blog/claude-on-a-real-phone/">
+    <link rel="alternate" type="text/markdown" href="https://dragutinoreski.com/blog/claude-on-a-real-phone/index.html.md" title="Markdown version">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "BlogPosting",
+                "@id": "https://dragutinoreski.com/blog/claude-on-a-real-phone/#post",
+                "url": "https://dragutinoreski.com/blog/claude-on-a-real-phone/",
+                "headline": "Giving Claude a real phone",
+                "description": "How I closed the development loop for coding agents on mobile: Claude installs its own builds on a real Android phone and iPhone, tries them, and films the release video.",
+                "inLanguage": "en",
+                "datePublished": "2026-12-07",
+                "author": {
+                    "@id": "https://dragutinoreski.com/#person"
+                },
+                "isPartOf": {
+                    "@id": "https://dragutinoreski.com/blog/#blog"
+                },
+                "keywords": [
+                    "Claude Code",
+                    "coding agents",
+                    "mobile testing",
+                    "Android",
+                    "iPhone",
+                    "agent sandboxing",
+                    "release videos"
+                ]
+            },
+            {
+                "@type": "Blog",
+                "@id": "https://dragutinoreski.com/blog/#blog",
+                "url": "https://dragutinoreski.com/blog/",
+                "name": "Dragutin Oreški - Blog"
+            },
+            {
+                "@type": "Person",
+                "@id": "https://dragutinoreski.com/#person",
+                "name": "Dragutin Oreški",
+                "url": "https://dragutinoreski.com/",
+                "sameAs": [
+                    "https://github.com/dragutin-oreski",
+                    "https://www.linkedin.com/in/dragutinoreski"
+                ]
+            }
+        ]
+    }
+    </script>
+    <style>
+        /* ── Shared design tokens (mirrors tokens.css) ──────── */
+        :root {
+            --serif: "Source Serif 4", "Iowan Old Style", "Charter", Georgia, serif;
+            --sans:  "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            --mono:  "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+            --ink:        #1a1814;
+            --ink-2:      #3a352c;
+            --muted:      #6f6754;
+            --muted-soft: #a59c84;
+
+            --paper:      #ffffff;
+            --card:       #fbf7ec;
+
+            --rule:       #e6dfcf;
+            --rule-soft:  #f0eadc;
+
+            --accent:      oklch(0.55 0.10 65);
+            --accent-soft: oklch(0.92 0.04 70);
+            --accent-wash: #efe3c7;
+
+            --col-narrow: 760px;
+        }
+
+        * { box-sizing: border-box; }
+        html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+        body {
+            font-family: var(--sans);
+            font-size: 16px;
+            line-height: 1.6;
+            max-width: var(--col-narrow);
+            margin: 0 auto;
+            padding: 32px 28px 96px;
+            background: var(--paper);
+            color: var(--ink);
+            text-rendering: optimizeLegibility;
+        }
+
+        /* ── Topbar (shared shell) ──────────────────────────── */
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--rule);
+            margin-bottom: 56px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            color: inherit;
+        }
+        .brand-mark {
+            display: inline-grid;
+            place-items: center;
+            width: 38px; height: 38px;
+            border: 1.5px solid var(--ink);
+            border-radius: 50%;
+            background: var(--card);
+            font-family: var(--serif);
+            font-size: 19px;
+            font-style: italic;
+        }
+        .brand-name {
+            display: block;
+            font-family: var(--serif);
+            font-size: 19px;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+        .brand-meta {
+            display: block;
+            font-family: var(--mono);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+            font-size: 10.5px;
+            margin-top: 2px;
+        }
+        .topbar-nav {
+            display: flex;
+            gap: 22px;
+            font-family: var(--mono);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-size: 11px;
+        }
+        .topbar-nav a {
+            color: var(--muted);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            padding-bottom: 2px;
+            transition: color 0.18s, border-color 0.18s;
+        }
+        .topbar-nav a:hover, .topbar-nav a.active {
+            color: var(--ink);
+            border-bottom-color: var(--ink);
+        }
+
+        /* ── Article header ──────────────────────────────── */
+        .post-kicker {
+            font-family: var(--mono);
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+        h1 {
+            font-family: var(--serif);
+            font-size: 2.4rem;
+            line-height: 1.12;
+            letter-spacing: -0.018em;
+            margin: 0 0 0.35em;
+            font-weight: 400;
+            color: var(--ink);
+        }
+        .post-standfirst {
+            font-family: var(--serif);
+            font-size: 1.18rem;
+            line-height: 1.5;
+            color: var(--ink-2);
+            margin: 0 0 1.6em;
+            max-width: 56ch;
+        }
+
+        /* ── Stats strip ─────────────────────────────────── */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 36px 0 12px;
+        }
+        .stat {
+            padding: 14px 14px 12px;
+            border: 1px solid var(--rule);
+            border-radius: 8px;
+            background: var(--card);
+        }
+        .stat-num {
+            font-family: var(--serif);
+            font-size: 1.5rem;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+        .stat-label {
+            margin-top: 5px;
+            font-family: var(--mono);
+            font-size: 0.62rem;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--muted);
+            line-height: 1.4;
+        }
+
+        /* ── Article body ────────────────────────────────── */
+        article { margin-top: 48px; }
+        article h2 {
+            font-family: var(--serif);
+            font-size: 1.55rem;
+            font-weight: 400;
+            line-height: 1.25;
+            letter-spacing: -0.01em;
+            color: var(--ink);
+            margin: 2.2em 0 0.6em;
+        }
+        article h2:first-child { margin-top: 0; }
+        article p { margin: 0 0 1em; color: var(--ink-2); }
+        article a {
+            color: var(--ink);
+            text-decoration: underline;
+            text-decoration-color: var(--rule);
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+            transition: text-decoration-color 0.18s ease, color 0.18s ease;
+        }
+        article a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+        article code {
+            font-family: var(--mono);
+            font-size: 0.86em;
+            background: var(--rule-soft);
+            border-radius: 4px;
+            padding: 1px 5px;
+        }
+
+        article ul { list-style: none; padding: 0; margin: 0 0 1em; }
+        article ul > li {
+            position: relative; padding-left: 20px; margin-bottom: 0.6em;
+            color: var(--ink-2); line-height: 1.6;
+        }
+        article ul > li::before {
+            content: ""; position: absolute; left: 2px; top: 0.72em;
+            width: 7px; height: 1px; background: var(--muted-soft);
+        }
+        article strong { color: var(--ink); font-weight: 600; }
+        article em { font-style: italic; color: var(--ink); }
+
+        figure.diagram {
+            margin: 30px 0 34px;
+            padding: 24px 16px 16px;
+            border: 1px solid var(--rule);
+            border-radius: 10px;
+            background: #fff;
+        }
+        figure.diagram svg { width: 100%; height: auto; display: block; }
+        figure.diagram figcaption {
+            margin-top: 14px;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        /* ── Footer ───────────────────────────────────────── */
+        .colophon {
+            margin-top: 80px; padding-top: 28px;
+            border-top: 1px solid var(--rule);
+            font-size: 0.82rem; color: var(--muted-soft);
+            font-family: var(--mono);
+            text-transform: uppercase; letter-spacing: 0.08em;
+            display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+        }
+
+        /* ── Mobile ───────────────────────────────────────── */
+        @media (max-width: 640px) {
+            body { padding: 24px 22px 72px; }
+            h1 { font-size: 1.9rem; }
+            .topbar { margin-bottom: 36px; }
+            .topbar-nav { gap: 14px; font-size: 10.5px; }
+            .stats { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+    <script defer src="/analytics.js"></script>
+</head>
+<body>
+
+    <!-- ── Topbar (shared shell) ─────────────────────────── -->
+    <header class="topbar">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">D</span>
+            <span>
+                <span class="brand-name">Dragutin Oreški</span>
+                <span class="brand-meta">AI Product Engineer · Zagreb</span>
+            </span>
+        </a>
+        <nav class="topbar-nav">
+            <a href="/">Home</a>
+            <a href="/blog/" class="active">Blog</a>
+            <a href="/courses/ui-suputnik/">Courses</a>
+            <a href="/cv/">CV</a>
+        </nav>
+    </header>
+
+    <!-- ── Article header ────────────────────────────────── -->
+    <div class="post-kicker">
+        <span>December 7, 2026</span>
+        <span>Field notes</span>
+        <span>7 min read</span>
+    </div>
+    <h1>Giving Claude a real phone</h1>
+    <p class="post-standfirst">
+        Coding agents write mobile code blind: they can build it and unit-test it, but they never
+        hold the phone. This autumn I wired Claude up to my Android phone, and then to an iPhone.
+        Now it installs its own build on the device, tries it, and films the release video.
+    </p>
+
+    <div class="stats">
+        <div class="stat">
+            <div class="stat-num">2</div>
+            <div class="stat-label">Real phones: Android and iPhone</div>
+        </div>
+        <div class="stat">
+            <div class="stat-num">1</div>
+            <div class="stat-label">Command to put a branch on the phone</div>
+        </div>
+        <div class="stat">
+            <div class="stat-num">0</div>
+            <div class="stat-label">Production data in the test build</div>
+        </div>
+        <div class="stat">
+            <div class="stat-num">~40 min</div>
+            <div class="stat-label">Target for a team release video</div>
+        </div>
+    </div>
+
+    <article>
+        <h2>I was the test harness</h2>
+        <p>
+            At work I build a health app for patients and a second one for the people who support
+            them. Both are store apps: a thin native shell around a web app, plus a native module that
+            talks to a Bluetooth blood-pressure cuff. Claude Code writes most of my code these days,
+            and for the backend and the web app the loop was already closed. It writes the change,
+            runs the tests, opens the page in a browser, looks at the result and fixes what it sees.
+        </p>
+        <p>
+            The phone was where the loop broke. The bugs that matter in a store app live on the
+            device: the Android back button closing the app instead of going one step back, a web view
+            that thinks it can&rsquo;t go back, the keyboard covering a field, a Bluetooth reading that
+            takes fifteen seconds to show up. None of that shows up in a unit test or a desktop
+            browser. So every agent session ended the same way: &ldquo;please try it on your
+            phone.&rdquo; I was the slowest part of my own pipeline.
+        </p>
+
+        <figure class="diagram">
+            <svg viewBox="0 0 880 170" role="img" aria-label="The loop: the agent writes the change, builds the test app, installs it on a real phone, tries it with real taps, and films or screenshots the proof, which goes back to the agent and to review.">
+                <defs>
+                    <marker id="arr" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+                        <path d="M0,0 L9,4.5 L0,9 z" fill="#a59c84"/>
+                    </marker>
+                </defs>
+                <g font-family="JetBrains Mono, monospace" font-size="15" fill="#3a352c" text-anchor="middle">
+                    <rect x="10" y="40" width="140" height="56" rx="8" fill="#fbf7ec" stroke="#e6dfcf"/>
+                    <text x="80" y="63">Write the</text><text x="80" y="83">change</text>
+                    <rect x="190" y="40" width="140" height="56" rx="8" fill="#fbf7ec" stroke="#e6dfcf"/>
+                    <text x="260" y="63">Build the</text><text x="260" y="83">test app</text>
+                    <rect x="370" y="40" width="140" height="56" rx="8" fill="#efe3c7" stroke="#cfc4ac"/>
+                    <text x="440" y="63">Install on a</text><text x="440" y="83">real phone</text>
+                    <rect x="550" y="40" width="140" height="56" rx="8" fill="#efe3c7" stroke="#cfc4ac"/>
+                    <text x="620" y="63">Tap through</text><text x="620" y="83">it for real</text>
+                    <rect x="730" y="40" width="140" height="56" rx="8" fill="#fbf7ec" stroke="#e6dfcf"/>
+                    <text x="800" y="63">Screenshots,</text><text x="800" y="83">video, verdict</text>
+                    <path d="M150,68 L188,68" stroke="#a59c84" marker-end="url(#arr)"/>
+                    <path d="M330,68 L368,68" stroke="#a59c84" marker-end="url(#arr)"/>
+                    <path d="M510,68 L548,68" stroke="#a59c84" marker-end="url(#arr)"/>
+                    <path d="M690,68 L728,68" stroke="#a59c84" marker-end="url(#arr)"/>
+                    <path d="M800,96 L800,140 L80,140 L80,98" fill="none" stroke="#a59c84" stroke-dasharray="4 4" marker-end="url(#arr)"/>
+                    <text x="440" y="132" fill="#6f6754" font-size="13">what it saw goes back into the next change</text>
+                </g>
+            </svg>
+            <figcaption>The part that used to be me: the two highlighted steps</figcaption>
+        </figure>
+
+        <h2>Android first: one cable, one command</h2>
+        <p>
+            Android was the easier start, because the whole thing can run over a USB cable.
+            <code>adb reverse</code> makes <code>localhost</code> on the phone point at my laptop. On
+            top of that I asked Claude to build a <strong>local test build</strong> of the store app:
+            its own app id, so it installs next to the real app instead of replacing it, and it loads
+            the web app from <code>localhost</code> instead of production. That one property is what
+            makes the rest safe. Whatever an agent does on that phone, it can&rsquo;t touch real users
+            or real data.
+        </p>
+        <p>
+            The setup is one command that Claude runs as a skill. You name a web-app branch, a backend
+            branch and a test user. It checks out both, makes a throwaway copy of my local database,
+            starts the servers, puts the test build on the phone and logs in. From there the agent
+            drives the app through the web view&rsquo;s debugging protocol: it taps, types, reads
+            what is on screen and takes screenshots. For Bluetooth, a pretend cuff sends readings, so
+            most of the cuff work could be checked without me sitting there with my arm in a cuff.
+            The real-cuff session stays last, and stays mine.
+        </p>
+        <p>The things that bit me, so they don&rsquo;t bite you:</p>
+        <ul>
+            <li><strong>One phone, many sessions.</strong> I often have several Claude sessions
+                running, and two of them driving the same phone produce nonsense. A tiny lock script
+                fixed it: take the phone before any step that touches it, renew by taking it again,
+                and a hold nobody renews lapses after 30 minutes, so a dead session frees the phone by
+                itself. When I want to test by hand, I hand it over to &ldquo;developer&rdquo;, and
+                only I can give it back.</li>
+            <li><strong>macOS is picky about USB.</strong> An <code>adb</code> server started by a
+                sandboxed agent never sees the phone, even when the sandbox is off for that command.
+                The fix is boring: I start the <code>adb</code> server from my own terminal, and agents
+                are only clients of it.</li>
+            <li><strong>Never point a test build at production.</strong> The store app normally loads
+                the live web app. If an agent can launch that, it can act as a real user. The test
+                build exists so that an agent never has to.</li>
+        </ul>
+
+        <h2>Then the iPhone</h2>
+        <p>
+            The iPhone took longer, and the reason is the sandbox rather than the iPhone itself.
+            I run my agents inside a macOS sandbox profile: they can work in the project folder and
+            not much else. Xcode needs far more of the machine than that. Opening the sandbox up
+            wholesale wasn&rsquo;t an option, so I built a <strong>second sandbox variant</strong>
+            that adds only Xcode, the Simulator, the device list for my iPhone and CocoaPods. Codex
+            reviewed it adversarially over seven rounds before I installed it, and a probe script
+            checks each thing it should and shouldn&rsquo;t be able to do.
+        </p>
+        <p>
+            Two design choices from that work I&rsquo;d repeat. First, the Xcode sandbox is never
+            combined with browser control. Each one widens what an agent can reach, and I didn&rsquo;t
+            want to prove the combination safe. So it runs as a separate session, and the sessions hand
+            work to each other through a small file-based mailbox. Second, the Simulator is not the
+            phone. It has no Bluetooth, so for the cuff the agent builds a test app signed with my
+            own developer identity, installs it on a spare iPhone over the cable and launches it
+            there.
+        </p>
+        <p>
+            Now the iPhone works like the Android phone. A branch goes in, a test build comes out on a
+            real device, and the agent tries it and reports what it saw.
+        </p>
+
+        <h2>Release videos as a side effect</h2>
+        <p>
+            Once an agent can drive the phone, it can also film it. I turned that into a skill for
+            release videos. A short flow file says what to do. The agent records real taps and real
+            dictation in the test app, with made-up demo data, then edits the take in
+            <a href="https://www.remotion.dev/">Remotion</a> with captions and visible tap ripples.
+            It checks every frame for glitches, and an independent reviewer watches the result before
+            I do.
+        </p>
+        <p>
+            My notes on the first cuts became the skill&rsquo;s standing rules. Show the full screen,
+            not cropped fragments, because the feature is new and people need to see where it lives.
+            Show the taps. If a caption says &ldquo;dictate&rdquo;, show the dictation for real. Never
+            say &ldquo;update the app&rdquo; for a web app that updates itself. Glitches are fixed at the
+            cause, not hidden frame by frame. The agent never uploads or sends anything; I publish.
+        </p>
+
+        <h2>What changed</h2>
+        <ul>
+            <li><strong>I stopped being the test harness.</strong> Overnight builds now come back with
+                screenshots from a real device, not with &ldquo;please check on your phone&rdquo;.</li>
+            <li><strong>Reviews got concrete.</strong> A reviewer, human or agent, looks at what the
+                phone actually showed instead of a description of what it should show.</li>
+            <li><strong>Mobile bugs became cheap to reproduce.</strong> &ldquo;The back button closes
+                the app&rdquo; turns into a scripted check that runs before and after the fix.</li>
+            <li><strong>Safety came from the setup, not from asking nicely.</strong> The test build
+                can&rsquo;t reach production, the sandbox can&rsquo;t reach what it doesn&rsquo;t need,
+                and the phone lock keeps sessions from fighting. The agent&rsquo;s good behaviour is a
+                bonus on top.</li>
+        </ul>
+        <p>
+            This is the most fun I&rsquo;ve had with coding agents so far. When Claude writes the
+            code, deploys it to the phone in my hand, taps through it and sends me a video of the new
+            feature, I&rsquo;m mostly left with the parts I like: talking to the people who have the
+            problem, and deciding what to build next.
+        </p>
+    </article>
+
+    <footer class="colophon">
+        <span>Dragutin Oreški</span>
+        <span>Anonymous analytics · no session replay</span>
+        <span>Zagreb &middot; Last updated December 2026</span>
+    </footer>
+
+</body>
+</html>

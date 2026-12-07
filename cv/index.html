@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV · Dragutin Oreški</title>
+    <meta name="description" content="CV of Dragutin Oreški, AI Product Engineer in Zagreb. A one-page version and a detailed version, both downloadable as PDF.">
+    <link rel="canonical" href="https://dragutinoreski.com/cv/">
+    <link rel="alternate" type="text/markdown" href="https://dragutinoreski.com/cv/index.html.md" title="Markdown version">
+    <!--
+        This page is the source of both PDFs. Edit the CV text below, then run cv/build.sh:
+          ?print=short -> dragutin_oreski_cv.pdf           (must stay one page)
+          ?print=long  -> dragutin_oreski_cv_detailed.pdf  (two pages)
+        Each .sheet is one fixed A4 page; if text overflows a sheet, it is cut off,
+        so check the rendered PDFs after every edit.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Lato:wght@300;400;700&family=Public+Sans:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* ── Site shell (mirrors the other pages) ─────────── */
+        :root {
+            --serif: "Source Serif 4", "Iowan Old Style", "Charter", Georgia, serif;
+            --sans:  "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            --mono:  "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+            --ink: #1a1814; --ink-2: #3a352c; --muted: #6f6754; --muted-soft: #a59c84;
+            --paper: #ffffff; --card: #fbf7ec; --rule: #e6dfcf; --rule-soft: #f0eadc;
+            --accent: oklch(0.55 0.10 65);
+            --col-narrow: 760px;
+        }
+        * { box-sizing: border-box; }
+        html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+        body {
+            font-family: var(--sans); font-size: 16px; line-height: 1.6;
+            max-width: var(--col-narrow); margin: 0 auto; padding: 32px 28px 96px;
+            background: var(--paper); color: var(--ink);
+        }
+        .topbar {
+            display: flex; align-items: center; justify-content: space-between; gap: 24px;
+            padding-bottom: 18px; border-bottom: 1px solid var(--rule); margin-bottom: 44px;
+        }
+        .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+        .brand-mark {
+            display: inline-grid; place-items: center; width: 38px; height: 38px;
+            border: 1.5px solid var(--ink); border-radius: 50%; background: var(--card);
+            font-family: var(--serif); font-size: 19px; font-style: italic;
+        }
+        .brand-name { display: block; font-family: var(--serif); font-size: 19px; line-height: 1.1; color: var(--ink); }
+        .brand-meta {
+            display: block; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.08em;
+            color: var(--muted); font-size: 10.5px; margin-top: 2px;
+        }
+        .topbar-nav { display: flex; gap: 22px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.08em; font-size: 11px; }
+        .topbar-nav a {
+            color: var(--muted); text-decoration: none; border-bottom: 1px solid transparent;
+            padding-bottom: 2px; transition: color 0.18s, border-color 0.18s;
+        }
+        .topbar-nav a:hover, .topbar-nav a.active { color: var(--ink); border-bottom-color: var(--ink); }
+
+        .cv-head h1 {
+            font-family: var(--serif); font-size: 2.6rem; line-height: 1.05; letter-spacing: -0.018em;
+            margin: 0 0 0.25em; font-weight: 400;
+        }
+        .cv-head p { margin: 0; color: var(--muted); max-width: 54ch; }
+
+        .cv-toolbar {
+            display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+            margin: 28px 0 22px;
+        }
+        .seg {
+            display: inline-flex; border: 1px solid var(--rule); border-radius: 100px; padding: 3px; background: var(--card);
+        }
+        .seg button {
+            font: inherit; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+            color: var(--muted); background: transparent; border: 0; border-radius: 100px;
+            padding: 7px 14px; cursor: pointer; transition: color 0.18s, background 0.18s;
+        }
+        .seg button:hover { color: var(--ink); }
+        .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+        .download {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+            color: var(--ink); text-decoration: none;
+            border: 1px solid var(--ink); border-radius: 100px; padding: 8px 16px;
+            transition: background 0.18s, color 0.18s;
+        }
+        .download:hover { background: var(--ink); color: var(--paper); }
+        .download svg { width: 13px; height: 13px; fill: currentColor; }
+
+        .sheets { width: 100%; }
+        .cv-variant { display: none; }
+        .cv-variant.active { display: block; }
+
+        .colophon {
+            margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--rule);
+            font-size: 0.82rem; color: var(--muted-soft); font-family: var(--mono);
+            text-transform: uppercase; letter-spacing: 0.08em;
+            display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+        }
+        @media (max-width: 640px) {
+            body { padding: 24px 16px 72px; }
+            .topbar { margin-bottom: 32px; }
+            .topbar-nav { gap: 14px; font-size: 10.5px; }
+            .cv-head h1 { font-size: 2.1rem; }
+        }
+
+        /* ── CV sheets (A4) ───────────────────────────────── */
+        @page { size: A4; margin: 0; }
+        .sheet {
+            width: 210mm; height: 297mm; overflow: hidden;
+            display: grid; grid-template-columns: 78mm 1fr;
+            background: #fff; color: #3c3c3a;
+            font-family: "Lato", "Helvetica Neue", Arial, sans-serif; line-height: 1.3;
+            box-shadow: 0 1px 0 rgba(0,0,0,0.04), 0 10px 30px -12px rgba(0,0,0,0.25);
+            border: 1px solid var(--rule);
+            margin: 0 0 24px;
+            -webkit-print-color-adjust: exact; print-color-adjust: exact;
+        }
+        .sheet a { color: inherit; text-decoration: underline; text-underline-offset: 1.5px; text-decoration-thickness: 0.6px; }
+        .sheet ul { margin: 0.7mm 0 0; padding-left: 4.6mm; }
+        .sheet p { margin: 0; color: inherit; }
+
+        .side { background: #ebebeb; padding: 12mm 6.5mm 8mm 8.5mm; }
+        .main { padding: 11mm 7mm 8mm 8mm; }
+
+        .contact { list-style: none; margin: 0 0 6.5mm !important; padding: 0 0 0 1mm !important; }
+        .contact li { display: flex; align-items: flex-start; gap: 3.6mm; font-size: 9.2pt; line-height: 1.25; margin-bottom: 2.7mm; }
+        .contact svg { width: 3.4mm; height: 3.4mm; flex: 0 0 3.4mm; fill: #3c3c3a; margin-top: 0.3mm; }
+
+        .bar {
+            background: #4a4945; color: #fff;
+            font-family: "Public Sans", "Lato", sans-serif; font-weight: 700;
+            font-size: 12.5pt; letter-spacing: 0.06em; text-transform: uppercase;
+            line-height: 1; padding: 1.5mm 3mm 1.4mm; margin: 0 0 3mm;
+        }
+        .side .bar { margin-left: -1mm; }
+        .side section { margin-bottom: 5.5mm; }
+        .main section { margin-bottom: 4.6mm; }
+
+        .tech dt { font-weight: 700; font-size: 8.5pt; margin: 0; }
+        .tech dd { margin: 0 0 1.3mm; font-size: 8.3pt; color: #55554f; }
+
+        .s-entry { margin-bottom: 3.2mm; }
+        .s-head { display: flex; justify-content: space-between; align-items: baseline; gap: 2mm; }
+        .s-title { font-weight: 700; font-size: 9pt; }
+        .s-date { font-size: 8.3pt; white-space: nowrap; }
+        .s-sub { font-size: 8.2pt; color: #55554f; }
+        .side ul li { font-size: 7.8pt; color: #6b6b68; line-height: 1.35; }
+
+        .name { font-weight: 300; font-size: 33pt; letter-spacing: 0.04em; line-height: 1; margin: 0; white-space: nowrap; color: #3c3c3a; }
+        .role {
+            font-family: "Public Sans", "Lato", sans-serif; font-weight: 700;
+            font-size: 9.4pt; letter-spacing: 0.22em; text-transform: uppercase; color: #6b6b68;
+            margin: 2.6mm 0 3.2mm;
+        }
+        .profile { font-size: 8.9pt; line-height: 1.45; color: #4a4a46; margin-bottom: 4.6mm !important; }
+
+        .job { margin-bottom: 3mm; }
+        .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
+        .job-title { font-weight: 700; font-size: 10pt; }
+        .job-title .at { font-size: 9pt; margin-left: 1.6mm; }
+        .job-title .note { font-weight: 400; font-size: 7.8pt; }
+        .job-date { font-size: 9.4pt; white-space: nowrap; }
+        .job-ctx { font-size: 8.1pt; font-style: italic; color: #6b6b68; line-height: 1.38; margin: 0.6mm 0 0.6mm !important; }
+        .main ul li { font-size: 8.1pt; color: #5f5f5b; line-height: 1.38; margin-bottom: 0.2mm; }
+        .main ul li strong { color: #3c3c3a; font-weight: 700; }
+        .proj li { margin-bottom: 0.6mm; }
+        .page-mark { font-family: "Public Sans", "Lato", sans-serif; font-weight: 700; font-size: 8pt; letter-spacing: 0.2em; text-transform: uppercase; color: #8a8a85; margin: 0 0 5mm; }
+
+        /* One-page version: a bit more air, since it has room to spare */
+        .roomy .main ul li { font-size: 8.7pt; line-height: 1.42; margin-bottom: 0.5mm; }
+        .roomy .profile { font-size: 9.5pt; }
+        .roomy .job-ctx { font-size: 8.7pt; }
+        .roomy .job { margin-bottom: 4.2mm; }
+        .roomy .main section { margin-bottom: 6mm; }
+        .roomy .side section { margin-bottom: 7mm; }
+        .roomy .tech dt { font-size: 9pt; }
+        .roomy .tech dd { font-size: 8.8pt; margin-bottom: 2mm; }
+        .roomy .s-entry { margin-bottom: 4mm; }
+        .roomy .s-sub { font-size: 8.7pt; }
+        .roomy .side section ul li { font-size: 8.5pt; margin-bottom: 1mm; }
+        .roomy .contact li { margin-bottom: 3.2mm; }
+
+        /* ── Print: only the chosen variant, no site shell ── */
+        html.print-mode body { max-width: none; margin: 0; padding: 0; }
+        html.print-mode .shell, html.print-mode .colophon { display: none; }
+        html.print-mode .sheet { margin: 0; border: 0; box-shadow: none; zoom: 1 !important; }
+        @media print {
+            body { max-width: none; margin: 0; padding: 0; }
+            .shell, .colophon { display: none !important; }
+            .sheet { margin: 0; border: 0; box-shadow: none; zoom: 1 !important; break-after: page; }
+        }
+    </style>
+    <script defer src="/analytics.js"></script>
+</head>
+<body>
+
+    <div class="shell">
+        <header class="topbar">
+            <a class="brand" href="../">
+                <span class="brand-mark" aria-hidden="true">D</span>
+                <span>
+                    <span class="brand-name">Dragutin Oreški</span>
+                    <span class="brand-meta">AI Product Engineer · Zagreb</span>
+                </span>
+            </a>
+            <nav class="topbar-nav">
+                <a href="../">Home</a>
+                <a href="../blog/">Blog</a>
+                <a href="../courses/ui-suputnik/">Courses</a>
+                <a href="../#projects">Projects</a>
+                <a href="./" class="active">CV</a>
+            </nav>
+        </header>
+
+        <div class="cv-head">
+            <h1>CV</h1>
+            <p>The one-page version for a quick read, or the detailed one with more about each role.</p>
+        </div>
+
+        <div class="cv-toolbar">
+            <div class="seg" role="group" aria-label="CV version">
+                <button type="button" data-mode="short" aria-pressed="true">One page</button>
+                <button type="button" data-mode="long" aria-pressed="false">Detailed</button>
+            </div>
+            <a class="download" id="cvDownload" href="../dragutin_oreski_cv.pdf" download>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v10.2l3.6-3.6L18 11l-6 6-6-6 1.4-1.4 3.6 3.6V3zM5 19h14v2H5z"/></svg>
+                <span>Download PDF</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="sheets" id="sheets">
+
+    <!-- ════════════════════════════════════════════════════════
+         ONE-PAGE CV  (?print=short → dragutin_oreski_cv.pdf)
+         ════════════════════════════════════════════════════════ -->
+    <div class="cv-variant active" data-variant="short">
+        <div class="sheet roomy">
+            <aside class="side">
+                <ul class="contact">
+                    <li><svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Zagreb, Croatia</li>
+                    <li><svg viewBox="0 0 24 24"><path d="M12 2 2 8v13h20V8L12 2zm0 2.3L19.6 9 12 13.6 4.4 9 12 4.3zM4 19v-7.7l8 4.8 8-4.8V19H4z"/></svg><a href="mailto:dragutin.oreski@gmail.com">dragutin.oreski@gmail.com</a></li>
+                    <li><svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM8 19H5v-9h3v9zM6.5 8.3a1.8 1.8 0 1 1 0-3.5 1.8 1.8 0 0 1 0 3.5zM19 19h-3v-4.7c0-1.1 0-2.6-1.6-2.6s-1.8 1.2-1.8 2.5V19h-3v-9h2.9v1.2c.4-.8 1.4-1.6 2.9-1.6 3.1 0 3.6 2 3.6 4.7V19z"/></svg><a href="https://www.linkedin.com/in/dragutinoreski/">linkedin.com/in/dragutinoreski</a></li>
+                    <li><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.9a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8.3 8.3 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16zM8 8H5.1a8 8 0 0 1 4.3-3.6C8.8 5.5 8.3 6.7 8 8zm4 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6zm1.7-5.6a16.5 16.5 0 0 0 0-4h3.4a8.3 8.3 0 0 1 0 4h-3.4z"/></svg><a href="https://dragutinoreski.com/">dragutinoreski.com</a></li>
+                    <li><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg><a href="https://github.com/dragutin-oreski">github.com/dragutin-oreski</a></li>
+                </ul>
+
+                <section>
+                    <div class="bar">Skills</div>
+                    <dl class="tech">
+                        <dt>LLMs in products</dt><dd>Claude (Opus, Sonnet) on Bedrock, self-hosted Llama with vLLM, RAG, multi-agent systems, LangGraph</dd>
+                        <dt>LLM evaluation</dt><dd>Offline and online evaluation, LLM-as-judge; DeepEval, Langfuse, Phoenix</dd>
+                        <dt>Coding agents</dt><dd>Claude Code, Codex, context engineering, custom skills, agents testing on real devices</dd>
+                        <dt>Python &amp; data</dt><dd>Python, FastAPI, SQL, Postgres, dbt, Snowflake</dd>
+                        <dt>With coding agents</dt><dd>Django, React, React Native (Expo), Kotlin, Swift</dd>
+                        <dt>Cloud</dt><dd>AWS, Terraform, Docker</dd>
+                    </dl>
+                </section>
+
+                <section>
+                    <div class="bar">Education</div>
+                    <div class="s-entry">
+                        <div class="s-head"><span class="s-title">MSc, ICT</span><span class="s-date">2013 - 2016</span></div>
+                        <div class="s-sub">Faculty of Electrical Engineering and Computing, University of Zagreb</div>
+                    </div>
+                    <div class="s-entry">
+                        <div class="s-head"><span class="s-title">Erasmus exchange</span><span class="s-date">2014 - 2015</span></div>
+                        <div class="s-sub">KU Leuven, Belgium &middot; Biomedical Engineering, machine learning</div>
+                    </div>
+                    <div class="s-entry">
+                        <div class="s-head"><span class="s-title">BSc, EE &amp; IT</span><span class="s-date">2010 - 2013</span></div>
+                        <div class="s-sub">Faculty of Electrical Engineering and Computing, University of Zagreb</div>
+                    </div>
+                </section>
+
+                <section>
+                    <div class="bar">Beyond code</div>
+                    <ul>
+                        <li>Soft-skills trainer, 500+ hours delivered: communication, leadership, motivation (2015 - 2024)</li>
+                        <li>Certified coach, <a href="https://www.worldcoaching.com/">World Coaching Organisation</a> (2018); two years of logotherapy studies (2019 - 2021)</li>
+                        <li>Board roles: <a href="https://huc.hr/">Croatian Coaching Association</a>, <a href="https://www.skac.hr/">SKAC Palma</a>, <a href="https://estudent.hr/">eSTUDENT</a>, <a href="https://eestec.net/">EESTEC</a></li>
+                    </ul>
+                </section>
+            </aside>
+
+            <main class="main">
+                <h2 class="name">Dragutin Oreški</h2>
+                <div class="role">AI Product Engineer</div>
+                <p class="profile">Nine years in data and AI, now founding engineer at a health AI startup. I take a feature from the user&rsquo;s problem to release and do the technical work in between. Coding agents do much of the typing; evaluation decides what ships. Before that, I was lead AI engineer on SEERai, Best of Category in Agentic AI at the 2025 Global AI Awards.</p>
+
+                <section>
+                    <div class="bar">Work Experience</div>
+
+                    <div class="job">
+                        <div class="job-head"><span class="job-title">Founding Engineer <span class="at">@ MEGI Health</span></span><span class="job-date">05/2026 - present</span></div>
+                        <p class="job-ctx">Digital health for pregnant women, new mothers and people with heart conditions. I turn feedback from doulas, patients and clinicians into shipped features, from the spec to release.</p>
+                        <ul>
+                            <li><strong>Gave Claude Code a real phone</strong>: agents deploy their own builds to Android and iPhone over USB, test them and check the result against the spec before I look.</li>
+                            <li>Used that loop to build the <strong>Bluetooth blood-pressure cuff integration in-house</strong>, instead of hiring an outside team for about a month. Readings reach the app in 2 s, not 15 s.</li>
+                            <li>Built the <strong>clinical evaluation suite</strong> (~330 LLM-judged cases) that every model change must pass; it kept an upgrade that regressed on clinical questions out of production.</li>
+                            <li>Introduced a <strong>spec-first way of working</strong> (grilling, one-page PRDs, agent reviews, agent-built epics) and lead AI education for the whole company.</li>
+                        </ul>
+                    </div>
+
+                    <div class="job">
+                        <div class="job-head"><span class="job-title">Lecturer <span class="at">@ Algebra Bernays</span></span><span class="job-date">04/2026 - 07/2026</span></div>
+                        <ul>
+                            <li>60-hour course on AI benefits and risks for business; built the <a href="https://dragutinoreski.com/courses/ui-suputnik/">UI Suputnik</a> companion site.</li>
+                        </ul>
+                    </div>
+
+                    <div class="job">
+                        <div class="job-head"><span class="job-title">Lead AI Engineer <span class="at">@ QED Code</span></span><span class="job-date">12/2024 - 05/2026</span></div>
+                        <ul>
+                            <li>Worked on SEERai by Galorath, named 2025 Global AI Awards Best of Category in Agentic AI: a LangGraph multi-agent system for project breakdowns from private documents.</li>
+                            <li>Private RAG platform, self-hosted Llama optimization, Langfuse and DeepEval; led company-wide education on AI-assisted programming.</li>
+                        </ul>
+                    </div>
+
+                    <div class="job">
+                        <div class="job-head"><span class="job-title">Freelance AI Engineer <span class="note">(Top 3% on <a href="https://www.upwork.com/freelancers/dragutino">Upwork</a>)</span></span><span class="job-date">03/2024 - 12/2024</span></div>
+                        <ul>
+                            <li>RAG and multi-agent systems, chatbots (<a href="https://www.upwork.com/fl/dragutino?p=1806630759378190336">AI Therapist</a>, <a href="https://teslai.netlify.app/">Nikola Tesla guide</a>, <a href="https://www.upwork.com/freelancers/dragutino?p=1773266780387786752">Chat with DB</a>) and <a href="https://www.upwork.com/fl/dragutino?p=1826253021956145152">AI product matching</a>.</li>
+                        </ul>
+                    </div>
+
+                    <div class="job">
+                        <div class="job-head"><span class="job-title">Co-founder / Team Lead <span class="at">@ Upp Agency</span></span><span class="job-date">09/2023 - 03/2024</span></div>
+                        <ul>
+                            <li>Led a team of 5; migrated data platforms to dbt, Snowflake, Prefect and Kubernetes.</li>
+                        </ul>
+                    </div>
+
+                    <div class="job">
+                        <div class="job-head"><span class="job-title">Data Engineer <span class="at">@ CIAL D&amp;B</span></span><span class="job-date">08/2017 - 09/2023</span></div>
+                        <ul>
+                            <li>Distributed ELT pipelines for company data across Latin-American markets; set up mentoring for new hires.</li>
+                        </ul>
+                    </div>
+
+                    <div class="job">
+                        <div class="job-head"><span class="job-title">Engineer for Information Systems <span class="at">@ HT</span></span><span class="job-date">02/2017 - 08/2017</span></div>
+                    </div>
+                </section>
+
+                <section>
+                    <div class="bar">Side projects</div>
+                    <ul class="proj">
+                        <li><a href="https://github.com/dragutin-oreski/parkbar"><strong>ParkBar</strong></a>, <a href="https://github.com/dragutin-oreski/spendbar"><strong>SpendBar</strong></a>, <a href="https://github.com/dragutin-oreski/rigbar"><strong>RigBar</strong></a>: open-source macOS menu bar apps for working with coding agents.</li>
+                        <li><a href="https://dragutinoreski.com/side-projects/pokedex/"><strong>Pokedex</strong></a>: a handheld Raspberry Pi object-recognition build; <a href="https://strategy.dragutinoreski.com/"><strong>Strategy analyzer</strong></a>: comparing trading strategy backtests.</li>
+                        <li><strong>Writing:</strong> <a href="https://dragutinoreski.com/blog/claude-on-a-real-phone/">Giving Claude a real phone</a>; <a href="https://dragutinoreski.com/blog/migrating-off-infobip-answers/">Migrating 700+ chatbot dialogs with Claude Code</a>; <a href="https://medium.com/@dragutin.oreski/life-is-a-marathon-not-a-sprint-e55da2f40717">Life is a marathon, not a sprint</a>.</li>
+                    </ul>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════
+         DETAILED CV, two pages  (?print=long → dragutin_oreski_cv_detailed.pdf)
+         ════════════════════════════════════════════════════════ -->
+    <div class="cv-variant" data-variant="long">
+
+        <!-- Page 1 -->
+        <div class="sheet">
+            <aside class="side">
+                <ul class="contact">
+                    <li><svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Zagreb, Croatia</li>
+                    <li><svg viewBox="0 0 24 24"><path d="M12 2 2 8v13h20V8L12 2zm0 2.3L19.6 9 12 13.6 4.4 9 12 4.3zM4 19v-7.7l8 4.8 8-4.8V19H4z"/></svg><a href="mailto:dragutin.oreski@gmail.com">dragutin.oreski@gmail.com</a></li>
+                    <li><svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM8 19H5v-9h3v9zM6.5 8.3a1.8 1.8 0 1 1 0-3.5 1.8 1.8 0 0 1 0 3.5zM19 19h-3v-4.7c0-1.1 0-2.6-1.6-2.6s-1.8 1.2-1.8 2.5V19h-3v-9h2.9v1.2c.4-.8 1.4-1.6 2.9-1.6 3.1 0 3.6 2 3.6 4.7V19z"/></svg><a href="https://www.linkedin.com/in/dragutinoreski/">linkedin.com/in/dragutinoreski</a></li>
+                    <li><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.9a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8.3 8.3 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16zM8 8H5.1a8 8 0 0 1 4.3-3.6C8.8 5.5 8.3 6.7 8 8zm4 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6zm1.7-5.6a16.5 16.5 0 0 0 0-4h3.4a8.3 8.3 0 0 1 0 4h-3.4z"/></svg><a href="https://dragutinoreski.com/">dragutinoreski.com</a></li>
+                    <li><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg><a href="https://github.com/dragutin-oreski">github.com/dragutin-oreski</a></li>
+                </ul>
+
+                <section>
+                    <div class="bar">Skills</div>
+                    <dl class="tech">
+                        <dt>LLMs in products</dt><dd>Claude (Opus, Sonnet) on Bedrock; self-hosted Llama with vLLM (speculative decoding, caching); RAG, multi-agent systems, LangGraph, CrewAI, AG2, LangChain</dd>
+                        <dt>LLM evaluation</dt><dd>Offline: LLM-as-judge benchmarks and regression checks for model and prompt changes. Online: tracing and review of production conversations. DeepEval, Langfuse, Phoenix, AgentOps</dd>
+                        <dt>Coding agents</dt><dd>Claude Code, Codex, context engineering, custom skills, multi-agent workflows, sandboxed agents on real devices</dd>
+                        <dt>Python &amp; data</dt><dd>Python, FastAPI, SQL, Postgres, Qdrant, Elasticsearch, Redis, Kafka, dbt, Snowflake, Prefect, Superset</dd>
+                        <dt>With coding agents</dt><dd>Django, React, React Native (Expo), Kotlin (Bluetooth LE), Swift and SwiftUI. I set the spec and check the result on a real device; agents write most of the code</dd>
+                        <dt>Cloud</dt><dd>AWS (Bedrock, SageMaker, S3, EC2), Terraform, Docker, Kubernetes, GCP (Cloud Run)</dd>
+                        <dt>Product</dt><dd>Interviews and grilling, one-page PRDs, ticket breakdowns, release videos</dd>
+                    </dl>
+                </section>
+
+                <section>
+                    <div class="bar">Education</div>
+                    <div class="s-entry">
+                        <div class="s-head"><span class="s-title">MSc, Information and Communication Technology</span></div>
+                        <div class="s-sub">Faculty of Electrical Engineering and Computing, University of Zagreb &middot; 2013 - 2016</div>
+                    </div>
+                    <div class="s-entry">
+                        <div class="s-head"><span class="s-title">Erasmus exchange, Faculty of Engineering Science</span></div>
+                        <div class="s-sub">KU Leuven, Belgium &middot; 2014 - 2015</div>
+                        <ul>
+                            <li>Department of Biomedical Engineering</li>
+                            <li>Machine learning, genetic algorithms, SVM, brain-computer interfaces</li>
+                        </ul>
+                    </div>
+                    <div class="s-entry">
+                        <div class="s-head"><span class="s-title">BSc, Electrical Engineering and IT</span></div>
+                        <div class="s-sub">Faculty of Electrical Engineering and Computing, University of Zagreb &middot; 2010 - 2013</div>
+                    </div>
+                </section>
+            </aside>
+
+            <main class="main">
+                <h2 class="name">Dragutin Oreški</h2>
+                <div class="role">AI Product Engineer</div>
+                <p class="profile">Nine years in data and AI, now founding engineer at a health AI startup. I take a feature from the user&rsquo;s problem to release and do the technical work in between. Coding agents do much of the typing; evaluation decides what ships. Before that, I was lead AI engineer on SEERai, Best of Category in Agentic AI at the 2025 Global AI Awards. Earlier: six years of data engineering, an AI agency I co-founded, and freelance AI work in the top 3% on Upwork.</p>
+
+                <section>
+                    <div class="bar">Work Experience</div>
+
+                    <div class="job">
+                        <div class="job-head"><span class="job-title">Founding Engineer <span class="at">@ MEGI Health</span></span><span class="job-date">05/2026 - present</span></div>
+                        <p class="job-ctx">Digital health for pregnant women, new mothers and people with heart conditions. I turn feedback from doulas, patients and clinicians into shipped features, from the spec to release.</p>
+                        <ul>
+                            <li><strong>Closed the development loop for coding agents on mobile</strong>: connected Claude Code to a real Android phone and iPhone over USB, so agents install their own test builds, tap through them and check the result against the spec before a human looks. <a href="https://dragutinoreski.com/blog/claude-on-a-real-phone/">Write-up</a>.</li>
+                            <li>Used it to build the <strong>Bluetooth blood-pressure cuff integration in-house</strong>, work we were about to hire an outside team for (about a month). Readings now reach the app in about 2 s instead of 15 s, checked with a real cuff. The iPhone version shares the same Kotlin module and already passes all 1,419 Android test scenarios.</li>
+                            <li>Built the <strong>clinical evaluation suite</strong> that decides which model ships: ~330 LLM-judged cases run on every model or prompt change. It kept out an upgrade that scored better on average but regressed on specific clinical questions, and showed that most extra refusals came from the intent classifier, not the model.</li>
+                            <li>Built a <strong>daily review of real AI conversations</strong> with an audit trail and a defect taxonomy; its first session found a new defect class (internal pipeline text in a patient-facing reply). Found and fixed a fail-open retrieval bug that would have let an assistant cite another condition's content.</li>
+                            <li>Made the main <strong>analytics dashboard</strong> load from cache instead of timing out: all 13 charts are precomputed and checked every morning.</li>
+                            <li>Moved a 700+ dialog WhatsApp chatbot off <strong>Infobip Answers</strong> into tested Python over one weekend, ending the dependency on the vendor's builder. <a href="https://dragutinoreski.com/blog/migrating-off-infobip-answers/">Write-up</a>.</li>
+                            <li>Introduced a <strong>spec-first way of working</strong>: every feature starts with a grilling session and a one-page PRD, gets independent agent reviews, and is built by agents in reviewed steps, so one engineer can carry an epic from problem to release.</li>
+                            <li>Lead <strong>AI education for the whole company</strong>: a shared guide, company-wide Claude skills and a role-by-role adoption plan.</li>
+                        </ul>
+                    </div>
+
+                    <div class="job">
+                        <div class="job-head"><span class="job-title">Lecturer <span class="at">@ Algebra Bernays</span></span><span class="job-date">04/2026 - 07/2026</span></div>
+                        <ul>
+                            <li>Taught a 60-hour course on AI benefits and risks: AI, machine learning and deep learning through guided demos and exercises, tied to business use cases, ethics and responsible adoption.</li>
+                            <li>Built <a href="https://dragutinoreski.com/courses/ui-suputnik/">UI Suputnik</a>, a Croatian-language companion site for revisiting concepts between lectures.</li>
+                        </ul>
+                    </div>
+
+                    <div class="job">
+                        <div class="job-head"><span class="job-title">Lead AI Engineer <span class="at">@ QED Code</span></span><span class="job-date">12/2024 - 05/2026</span></div>
+                        <ul>
+                            <li>Worked exclusively on <strong>SEERai by Galorath</strong>, named 2025 Global AI Awards Best of Category in Agentic AI.</li>
+                            <li>Designed a LangGraph multi-agent system that generates project breakdowns from private customer documents.</li>
+                            <li>Developed a private RAG platform for secure document chat and agentic workflows.</li>
+                            <li>Optimized self-hosted Llama models (speculative decoding, caching) for performance and cost.</li>
+                            <li>Set up Langfuse for observability and DeepEval for evaluation; ran company-wide Claude Code usage policies and upskilling.</li>
+                        </ul>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- Page 2 -->
+        <div class="sheet">
+            <aside class="side">
+                <section>
+                    <div class="bar">Training &amp; coaching</div>
+                    <div class="s-entry">
+                        <div class="s-head"><span class="s-title">Soft Skills Trainer</span><span class="s-date">2015 - 2024</span></div>
+                        <ul>
+                            <li>Trained as a trainer at EESTEC</li>
+                            <li>500+ hours delivered: communication, emotional intelligence, motivation, leadership, presentation skills</li>
+                            <li>Organised Train-the-Trainer events and a Leadership Summer School</li>
+                        </ul>
+                    </div>
+                    <div class="s-entry">
+                        <div class="s-head"><span class="s-title">Psychotherapy studies</span><span class="s-date">2019 - 2021</span></div>
+                        <ul><li>Two years of logotherapy studies on human motivation and behaviour, to deepen my coaching</li></ul>
+                    </div>
+                    <div class="s-entry">
+                        <div class="s-head"><span class="s-title">Coaching</span><span class="s-date">2018</span></div>
+                        <ul><li>Intensive coaching course, <a href="https://www.worldcoaching.com/">World Coaching Organisation</a></li></ul>
+                    </div>
+                </section>
+
+                <section>
+                    <div class="bar">Volunteering</div>
+                    <div class="s-entry">
+                        <div class="s-head"><span class="s-title"><a href="https://huc.hr/">Croatian Coaching Association</a></span><span class="s-date">2020 - 2022</span></div>
+                        <div class="s-sub">Board member</div>
+                    </div>
+                    <div class="s-entry">
+                        <div class="s-head"><span class="s-title"><a href="https://www.skac.hr/">SKAC Palma</a></span><span class="s-date"></span></div>
+                        <div class="s-sub">Board member of the Jesuit-run student centre in Zagreb</div>
+                    </div>
+                    <div class="s-entry">
+                        <div class="s-head"><span class="s-title"><a href="https://estudent.hr/">eSTUDENT</a></span><span class="s-date">2011 - 2016</span></div>
+                        <div class="s-sub">Board member of Croatia's most active student organisation (400+ members): competitions, internships and lectures</div>
+                    </div>
+                    <div class="s-entry">
+                        <div class="s-head"><span class="s-title"><a href="https://eestec.net/">EESTEC</a></span><span class="s-date">2011 - 2018</span></div>
+                        <div class="s-sub">International student organisation: board and supervisory board member, trainer</div>
+                    </div>
+                </section>
+
+                <section>
+                    <div class="bar">Internships</div>
+                    <div class="s-entry">
+                        <div class="s-head"><span class="s-title">English Teacher</span><span class="s-date">2016</span></div>
+                        <div class="s-sub">Malang, Indonesia</div>
+                    </div>
+                    <div class="s-entry">
+                        <div class="s-head"><span class="s-title">Autonomous robot researcher</span><span class="s-date">2015</span></div>
+                        <div class="s-sub">Poza Rica, Mexico</div>
+                    </div>
+                    <div class="s-entry">
+                        <div class="s-head"><span class="s-title">SQL Intern</span><span class="s-date">2014</span></div>
+                        <div class="s-sub">IN2 group, Zagreb | Belgrade</div>
+                    </div>
+                </section>
+            </aside>
+
+            <main class="main">
+                <div class="page-mark">Dragutin Oreški &middot; CV &middot; page 2</div>
+
+                <section>
+                    <div class="bar">Work Experience, continued</div>
+
+                    <div class="job">
+                        <div class="job-head"><span class="job-title">Freelance AI Engineer <span class="note">(Top 3% on <a href="https://www.upwork.com/freelancers/dragutino">Upwork</a>)</span></span><span class="job-date">03/2024 - 12/2024</span></div>
+                        <ul>
+                            <li>Independent consultant; took part in pre-sales for the main clients.</li>
+                            <li>Chatbots: <a href="https://www.upwork.com/fl/dragutino?p=1806630759378190336">AI Therapist</a> (CBT-based anxiety support), <a href="https://teslai.netlify.app/">TeslAI</a> (multilingual Nikola Tesla visitor guide for the Karlovac Tourist Board), <a href="https://www.upwork.com/freelancers/dragutino?p=1773266780387786752">Chat with DB</a>.</li>
+                            <li>Multi-agent systems: Storyteller (CrewAI) and <a href="https://www.upwork.com/freelancers/dragutino?p=1797726575787679744">RAG with LangGraph</a>; an <a href="https://www.upwork.com/fl/dragutino?p=1826253021956145152">AI product matching system</a>.</li>
+                            <li>A simulation engine for testing betting parameters, Dialogflow assistants, and a tool for large-scale custom videos.</li>
+                        </ul>
+                    </div>
+
+                    <div class="job">
+                        <div class="job-head"><span class="job-title">Co-founder / Team Lead <span class="at">@ Upp Agency</span></span><span class="job-date">09/2023 - 03/2024</span></div>
+                        <ul>
+                            <li>Co-founded an AI and data engineering agency; led a team of 5 maintaining data pipelines and dashboards.</li>
+                            <li>Designed and migrated infrastructure to dbt, Snowflake, Prefect and Kubernetes.</li>
+                        </ul>
+                    </div>
+
+                    <div class="job">
+                        <div class="job-head"><span class="job-title">Data Engineer <span class="at">@ CIAL D&amp;B</span></span><span class="job-date">08/2017 - 09/2023</span></div>
+                        <ul>
+                            <li>Designed distributed ELT pipelines: automated data processing with monitoring and analytics.</li>
+                            <li>Ran entity and company matching for Latin-American markets on an existing NLP-based matching system.</li>
+                            <li>Worked with business analysts to turn requirements into data products; set up mentoring for new hires.</li>
+                        </ul>
+                    </div>
+
+                    <div class="job">
+                        <div class="job-head"><span class="job-title">Engineer for Information Systems <span class="at">@ HT</span></span><span class="job-date">02/2017 - 08/2017</span></div>
+                    </div>
+                </section>
+
+                <section>
+                    <div class="bar">Side projects</div>
+                    <ul class="proj">
+                        <li><a href="https://github.com/dragutin-oreski/parkbar"><strong>ParkBar</strong></a> (open source): a macOS menu bar app for parked Claude Code sessions; one click to resume where you left off.</li>
+                        <li><a href="https://github.com/dragutin-oreski/spendbar"><strong>SpendBar</strong></a> (open source): usage limits across several Claude Code and Codex accounts, with a weekly burn-rate projection.</li>
+                        <li><a href="https://github.com/dragutin-oreski/rigbar"><strong>RigBar</strong></a> (open source): what is eating your Mac's memory while coding agents work, and which session started each simulator, emulator or container.</li>
+                        <li><a href="https://dragutinoreski.com/side-projects/pokedex/"><strong>Pokedex</strong></a>: a handheld Raspberry Pi object-recognition build with camera, screen and speaker.</li>
+                        <li><a href="https://strategy.dragutinoreski.com/"><strong>Strategy analyzer</strong></a>: a harness for comparing trading strategy backtests.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <div class="bar">Writing</div>
+                    <ul class="proj">
+                        <li><a href="https://dragutinoreski.com/blog/claude-on-a-real-phone/"><strong>Giving Claude a real phone</strong></a> (2026): closing the development loop for coding agents on Android and iPhone.</li>
+                        <li><a href="https://dragutinoreski.com/blog/migrating-off-infobip-answers/"><strong>Migrating 700+ chatbot dialogs off Infobip Answers with Claude Code</strong></a> (2026).</li>
+                        <li><a href="https://medium.com/@dragutin.oreski/life-is-a-marathon-not-a-sprint-e55da2f40717"><strong>Life is a marathon, not a sprint</strong></a> (2018, Medium): what my first marathon taught me about pace and keeping going.</li>
+                    </ul>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    </div>
+
+    <footer class="colophon">
+        <span>Dragutin Oreški</span>
+        <span>Zagreb &middot; Last updated December 2026</span>
+    </footer>
+
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var params = new URLSearchParams(location.search);
+            var printMode = params.get('print');
+            var buttons = document.querySelectorAll('.seg button');
+            var download = document.getElementById('cvDownload');
+            var files = { short: '../dragutin_oreski_cv.pdf', long: '../dragutin_oreski_cv_detailed.pdf' };
+
+            function setMode(mode) {
+                if (!files[mode]) mode = 'short';
+                document.querySelectorAll('.cv-variant').forEach(function (v) {
+                    v.classList.toggle('active', v.dataset.variant === mode);
+                });
+                buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.mode === mode ? 'true' : 'false'); });
+                download.href = files[mode];
+                fit();
+            }
+
+            function fit() {
+                if (printMode) return;
+                var width = document.getElementById('sheets').clientWidth;
+                var scale = Math.min(1, width / 794);
+                document.querySelectorAll('.sheet').forEach(function (s) { s.style.zoom = scale; });
+            }
+
+            buttons.forEach(function (b) {
+                b.addEventListener('click', function () {
+                    setMode(b.dataset.mode);
+                    history.replaceState(null, '', b.dataset.mode === 'long' ? '#detailed' : location.pathname + location.search);
+                });
+            });
+            window.addEventListener('resize', fit);
+
+            if (printMode) {
+                root.classList.add('print-mode');
+                setMode(printMode);
+                // Report columns whose text runs past the bottom of their A4 sheet (read by cv/build.sh).
+                document.fonts.ready.then(function () {
+                    var over = [];
+                    document.querySelectorAll('.cv-variant.active .sheet').forEach(function (sheet, i) {
+                        sheet.querySelectorAll('.side, .main').forEach(function (col) {
+                            var last = col.lastElementChild;
+                            if (!last) return;
+                            var bottom = last.getBoundingClientRect().bottom - sheet.getBoundingClientRect().top;
+                            if (bottom > sheet.clientHeight - 4) over.push('page ' + (i + 1) + ' ' + col.className + ' by ' + Math.round(bottom - sheet.clientHeight + 4) + 'px');
+                        });
+                    });
+                    root.setAttribute('data-overflow', over.join('; ') || 'none');
+                });
+            } else {
+                setMode(location.hash === '#detailed' ? 'long' : 'short');
+            }
+        })();
+    </script>
+</body>
+</html>

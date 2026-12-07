@@ -1,6 +1,6 @@
 # Dragutin Oreški
 
-> AI Engineer in Zagreb building data-driven AI systems, LLM evaluation frameworks, private/local agents, RAG, multi-agent workflows, and practical AI learning materials.
+> AI Product Engineer in Zagreb. I work on problems end to end: I hear them from the people who have them, then do everything technical to solve them — the spec, the backend, the app, the AI and its evaluation, and the release.
 
 Canonical page: https://dragutinoreski.com/
 
@@ -11,22 +11,28 @@ Agent-readable overview: https://dragutinoreski.com/llms.txt
 - Email: mailto:dragutin.oreski@gmail.com
 - GitHub: https://github.com/dragutin-oreski
 - LinkedIn: https://www.linkedin.com/in/dragutinoreski
-- CV: https://dragutinoreski.com/dragutin_oreski_cv.pdf
+- CV: https://dragutinoreski.com/cv/ (one-page PDF: https://dragutinoreski.com/dragutin_oreski_cv.pdf, detailed PDF: https://dragutinoreski.com/dragutin_oreski_cv_detailed.pdf)
 - Blog: https://dragutinoreski.com/blog/
 
 ## Current Focus
 
 - Proactive medicine: care that reaches out before symptoms do, instead of waiting for the next appointment.
 - Keeping clinical AI auditable: deterministic rules decide what and when; the LLM only shapes how it's said.
-- Replacing no-code health flows with versioned, tested code.
+- Closing the loop for coding agents: Claude builds the app, puts it on a real Android phone or iPhone, tries it, and films the release video.
 - Evaluating LLM changes against frozen baselines and making go/no-go decisions from stable per-case evidence, not headline averages.
 
 ## Current and Recent Work
 
-- Founding Engineer at MEGI Health since May 2026, building AI for proactive maternal and cardiovascular care.
+- Founding Engineer at MEGI Health since May 2026, building AI for proactive maternal and cardiovascular care, end to end.
+- December 2026: Gave coding agents real phones: an Android phone in October, an iPhone in December. Claude installs its own test build, taps through it, checks its work and films the release video. Write-up: https://dragutinoreski.com/blog/claude-on-a-real-phone/
+- November 2026: Started AI education for the whole team, not only engineers: a shared guide, company-wide Claude skills and a channel for sharing what works; now an adoption plan built around each person's real work, where AI prepares and people decide.
+- October 2026: Standardized how the team goes from problem to shipped feature, building on Matt Pocock's AI Hero skills: grill the idea until open questions are settled, write a one-page PRD, independent agent reviews, tickets, then an agent-built epic with reviews at every step. One person carries an epic end to end.
+- September 2026: Traced every time the health assistant refused or hedged when it should have answered back to its cause (over-eager checks, routing, knowledge-base gaps) and rebuilt the answer path behind feature flags.
+- August 2026: Built a daily review loop for real AI conversations: a reviewer workspace, an append-only audit trail and a defect taxonomy.
+- July 2026: Put a candidate model upgrade through Themis before it reached anyone. Headline quality looked as good or better, but three runs against a frozen baseline showed two stable per-case regressions and a drift toward over-escalation, so the current model stayed.
 - June 2026: Built Themis, our clinical evaluation benchmark—a Python LLM-judge harness with gate logic, frozen baselines, and HTML reports, running black-box over a live server across ~330 judged cases.
-- July 2026: Called no-go on a candidate model migration: three benchmark replicates against a frozen baseline, with the judge held constant, showed flat-or-better headline quality but two stable per-case regressions and an over-escalation style shift.
 - Lecturer at Algebra Bernays from April to July 2026 for a 60-hour course on AI benefits and risks.
+- Wrote up giving Claude a real phone on the blog: https://dragutinoreski.com/blog/claude-on-a-real-phone/
 - Wrote up the Infobip Answers → Python migration on the blog: https://dragutinoreski.com/blog/migrating-off-infobip-answers/
 
 ## Experience
@@ -35,7 +41,7 @@ Agent-readable overview: https://dragutinoreski.com/llms.txt
 
 - Role: Founding Engineer.
 - Dates: May 2026 to present.
-- Work: Building AI for proactive maternal and cardiovascular care; migrated the WhatsApp delivery layer off Infobip Answers into owned, test-covered Python; built Themis, a black-box clinical LLM benchmark with ~330 judged cases, frozen baselines, gate logic, and HTML reports; working on LLM-driven patient conversations bounded by deterministic clinical rules.
+- Work: Building AI for proactive maternal and cardiovascular care, end to end: takes product problems from doulas, clinicians and the team to release, writing the spec and building the backend, the patient and doula apps, and the AI; standardized the path from problem to shipped feature (grilling, one-page PRD, agent reviews, tickets, agent-built epic); leading AI education for the whole team; brought the Bluetooth blood-pressure cuff module in-house, work that used to need outside consultants, by giving coding agents a real Android phone and iPhone to check their build against the spec (readings in about 2 seconds instead of 15); migrated the WhatsApp delivery layer off Infobip Answers into owned, test-covered Python; built Themis, a black-box clinical LLM benchmark with ~330 judged cases, frozen baselines, gate logic, and HTML reports; working on LLM-driven patient conversations bounded by deterministic clinical rules.
 - Site: https://megi.ai
 
 ### Algebra Bernays
@@ -70,9 +76,27 @@ Agent-readable overview: https://dragutinoreski.com/llms.txt
 
 - Role: Data Engineer / Scientist.
 - Dates: August 2017 to September 2023.
-- Work: Designed distributed ELT pipelines and NLP solutions for Latin-American markets; developed automated data processing pipelines and analytics; implemented NLP-based entity and company matching; mentored new hires and established team processes.
+- Work: Designed distributed ELT pipelines for company data across Latin-American markets; developed automated data processing pipelines and analytics; ran entity and company matching on an existing NLP-based matching system; mentored new hires and established team processes.
 
 ## Side Projects
+
+### ParkBar
+
+- URL: https://github.com/dragutin-oreski/parkbar
+- Type: Open-source macOS menu bar app.
+- Description: A menu bar app for work you've parked. It pairs with a /park skill for Claude Code, so every parked session is one click from resuming. Reads plain Markdown notes (one file per effort) and only changes a few fields and checkboxes.
+
+### SpendBar
+
+- URL: https://github.com/dragutin-oreski/spendbar
+- Type: Open-source macOS menu bar app.
+- Description: Tracks subscription usage limits across several Claude Code and Codex accounts at once, with local history and a weekly burn-rate projection. Read-only: it never refreshes tokens.
+
+### RigBar
+
+- URL: https://github.com/dragutin-oreski/rigbar
+- Type: Open-source macOS menu bar app.
+- Description: Shows what is eating the Mac's memory while coding agents work (iOS simulators, Android emulators, Docker, Gradle daemons, local servers), which Claude Code or Codex session started each one, and whether that session is working or waiting. Never stops anything by itself.
 
 ### UI Suputnik
 
