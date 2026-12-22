@@ -6,6 +6,14 @@ This site is concise on purpose. For agents: prefer the primary pages below over
 
 ## Primary URLs
 
+- [It’s getting easier to write software for one](https://dragutinoreski.com/blog/software-for-one/): A family photo album took two Mac apps. My menu bar has three more. Coding agents changed which little problems I find worth solving.
+- [CropRun](https://dragutinoreski.com/side-projects/croprun/): Prepare a folder of photos for print. Choose one paper size and adjust each crop by hand.
+- [PhotoBook](https://dragutinoreski.com/side-projects/photobook/): Lay out real prints on a paper album before you glue them down. Copy the measurements for each page.
+- [Zrak](https://dragutinoreski.com/side-projects/zrak/): Compare indoor and outdoor PM2.5 over time. Try a sample day or open your own CSV.
+- [CropRun support](https://dragutinoreski.com/side-projects/croprun/support/): Help with preparing photos for print on a Mac.
+- [CropRun privacy](https://dragutinoreski.com/side-projects/croprun/privacy/): CropRun processes your photos locally on your Mac.
+- [PhotoBook support and privacy](https://dragutinoreski.com/side-projects/photobook/support/): The current Croatian version is called Fotoalbum on your Mac.
+
 - [Homepage / profile](https://dragutinoreski.com/): Human-facing profile page.
 - [Blog](https://dragutinoreski.com/blog/): Notes on building AI systems — agent workflows, migrations, evaluation.
 - [Blog post: Giving Claude a real phone](https://dragutinoreski.com/blog/claude-on-a-real-phone/): How Claude tests builds and records release videos on Android, and why I still test manually on iPhone.
@@ -19,6 +27,14 @@ This site is concise on purpose. For agents: prefer the primary pages below over
 - [CV, detailed (PDF)](https://dragutinoreski.com/dragutin_oreski_cv_detailed.pdf): Two-page PDF CV.
 
 ## Markdown Mirrors
+
+- [It’s getting easier to write software for one](https://dragutinoreski.com/blog/software-for-one/index.html.md)
+- [CropRun](https://dragutinoreski.com/side-projects/croprun/index.html.md)
+- [PhotoBook](https://dragutinoreski.com/side-projects/photobook/index.html.md)
+- [Zrak](https://dragutinoreski.com/side-projects/zrak/index.html.md)
+- [CropRun support](https://dragutinoreski.com/side-projects/croprun/support/index.html.md)
+- [CropRun privacy](https://dragutinoreski.com/side-projects/croprun/privacy/index.html.md)
+- [PhotoBook support and privacy](https://dragutinoreski.com/side-projects/photobook/support/index.html.md)
 
 - [Homepage Markdown](https://dragutinoreski.com/index.html.md): LLM-readable version of the profile page.
 - [CV Markdown](https://dragutinoreski.com/cv/index.html.md): LLM-readable version of the detailed CV.

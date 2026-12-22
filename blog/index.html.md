@@ -1,10 +1,17 @@
 # Blog — Dragutin Oreški
 
-> Notes on building AI systems: agent workflows, migrations, evaluation, and what actually holds up in production.
+> Notes on building software for myself and for work, from family photo albums to coding agents and production systems.
 
 Canonical page: https://dragutinoreski.com/blog/
 
 ## Posts
+
+### It’s getting easier to write software for one
+
+- URL: https://dragutinoreski.com/blog/software-for-one/
+- Date: December 22, 2026
+- Type: Field notes.
+- Summary: A family photo album took two Mac apps. My menu bar has three more. Coding agents changed which little problems I find worth solving.
 
 ### Giving Claude a real phone
 

@@ -23,6 +23,8 @@ Agent-readable overview: https://dragutinoreski.com/llms.txt
 
 ## Current and Recent Work
 
+- December 2026: [It’s getting easier to write software for one](https://dragutinoreski.com/blog/software-for-one/)
+
 - Founding Engineer at MEGI Health since May 2026, building AI for proactive maternal and cardiovascular care, end to end.
 - December 2026: Claude tests its own builds on my Android phone and films the release video. On my iPhone, Claude installs and launches the app, and I test it. Write-up: https://dragutinoreski.com/blog/claude-on-a-real-phone/
 - November 2026: Started AI education for the whole team, not only engineers: a shared guide, company-wide Claude skills and a channel for sharing what works; now an adoption plan built around each person's real work, where AI prepares and people decide.
@@ -97,6 +99,18 @@ Agent-readable overview: https://dragutinoreski.com/llms.txt
 - URL: https://github.com/dragutin-oreski/rigbar
 - Type: Open-source macOS menu bar app.
 - Description: Shows what is eating the Mac's memory while coding agents work (iOS simulators, Android emulators, Docker, Gradle daemons, local servers), which Claude Code or Codex session started each one, and whether that session is working or waiting. Never stops anything by itself.
+
+### CropRun
+
+Prepare a folder of photos for print. Choose one paper size and adjust each crop by hand. Mac · In development. https://dragutinoreski.com/side-projects/croprun/
+
+### PhotoBook
+
+Lay out real prints on a paper album before you glue them down. Copy the measurements for each page. Mac · In development. https://dragutinoreski.com/side-projects/photobook/
+
+### Zrak
+
+Compare indoor and outdoor PM2.5 over time. Try a sample day or open your own CSV. Free web tool. https://dragutinoreski.com/side-projects/zrak/
 
 ### UI Suputnik
 

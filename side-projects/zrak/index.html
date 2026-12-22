@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zrak · Dragutin Oreški</title>
+    <meta name="description" content="Compare indoor and outdoor PM2.5 over time. Try a sample day or open your own CSV.">
+    <link rel="canonical" href="https://dragutinoreski.com/side-projects/zrak/">
+    <link rel="alternate" type="text/markdown" href="https://dragutinoreski.com/side-projects/zrak/index.html.md" title="Markdown version">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://dragutinoreski.com/side-projects/zrak/#project",
+    "url": "https://dragutinoreski.com/side-projects/zrak/",
+    "name": "Zrak",
+    "description": "Compare indoor and outdoor PM2.5 over time. Try a sample day or open your own CSV.",
+    "author": {
+        "@type": "Person",
+        "name": "Dragutin Oreški",
+        "url": "https://dragutinoreski.com/"
+    }
+}
+    </script>
+    <link rel="stylesheet" href="/personal-tools.css">
+
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">D</span>
+            <span>
+                <span class="brand-name">Dragutin Oreški</span>
+                <span class="brand-meta">AI Product Engineer · Zagreb</span>
+            </span>
+        </a>
+        <nav class="topbar-nav">
+            <a href="/">Home</a>
+            <a href="/#projects">Projects</a>
+            <a href="/blog/">Blog</a>
+
+            <a href="/cv/">CV</a>
+        </nav>
+    </header>
+    <main>
+    <div class="post-kicker">Free web tool</div>
+
+    <h1>Zrak</h1>
+    <p class="post-standfirst">Compare indoor and outdoor PM2.5 over time. Try a sample day or open your own CSV.</p>
+    <article>
+        <iframe title="Zrak interactive PM2.5 chart" sandbox="allow-scripts" src="zrak.html"></iframe>
+        <p><a download="Zrak.html" href="zrak.html">Download Zrak for offline use</a> · <a download href="sample.csv">Download an example CSV</a></p>
+        <h2>A little piece of my home setup</h2>
+        <p>Zrak means air in Croatian. My Mac app puts indoor sensors, outdoor measurements and purifier activity on one timeline. This free browser edition focuses on one comparison, indoor and outdoor fine particles measured in micrograms per cubic metre.</p>
+        <p>Move across the chart or use the slider to inspect a reading. The solid line is indoors and the dashed line is outdoors. The chart connects successive readings, even across gaps. The sample day is fictional.</p>
+        <h2>Use your own readings</h2>
+        <p>Export matching timestamps and two PM2.5 columns in the <a download href="sample.csv">example format</a>. Choose Open CSV. Reset sample clears the imported readings from the chart. The time ranges end at the last reading in your file.</p>
+        <p>Your file stays in the browser. The viewer has no account, tracking or network requests. Save the HTML file and open it in a browser to use it offline.</p>
+        <p class="more"><a href="/blog/software-for-one/">Why I write software for myself</a> · <a href="/#projects">All projects</a></p>
+    </article>
+    </main>
+    <footer class="colophon">
+        <span>Dragutin Oreški</span>
+        <span><a href="/#projects">All projects</a></span>
+        <span>Zagreb &middot; Last updated December 2026</span>
+    </footer>
+
+</body>
+</html>

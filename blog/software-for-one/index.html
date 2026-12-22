@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>It’s getting easier to write software for one · Dragutin Oreški</title>
+    <meta name="description" content="A family photo album took two Mac apps. My menu bar has three more. Coding agents changed which little problems I find worth solving.">
+    <link rel="canonical" href="https://dragutinoreski.com/blog/software-for-one/">
+    <link rel="alternate" type="text/markdown" href="https://dragutinoreski.com/blog/software-for-one/index.html.md" title="Markdown version">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://dragutinoreski.com/blog/software-for-one/#post",
+    "url": "https://dragutinoreski.com/blog/software-for-one/",
+    "name": "It’s getting easier to write software for one",
+    "description": "A family photo album took two Mac apps. My menu bar has three more. Coding agents changed which little problems I find worth solving.",
+    "author": {
+        "@type": "Person",
+        "name": "Dragutin Oreški",
+        "url": "https://dragutinoreski.com/"
+    },
+    "headline": "It’s getting easier to write software for one",
+    "datePublished": "2026-12-22",
+    "isPartOf": {
+        "@id": "https://dragutinoreski.com/blog/#blog"
+    }
+}
+    </script>
+    <link rel="stylesheet" href="/personal-tools.css">
+    <script defer src="/analytics.js"></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">D</span>
+            <span>
+                <span class="brand-name">Dragutin Oreški</span>
+                <span class="brand-meta">AI Product Engineer · Zagreb</span>
+            </span>
+        </a>
+        <nav class="topbar-nav">
+            <a href="/">Home</a>
+            <a href="/blog/" class="active">Blog</a>
+            <a href="/courses/ui-suputnik/">Courses</a>
+            <a href="/cv/">CV</a>
+        </nav>
+    </header>
+    <main>
+    <div class="post-kicker">December 22, 2026 · Field notes · 3 min read</div>
+    <p class="ai-note">Written with AI. Codex drafted this post from my notes and the apps I built.</p>
+    <h1>It’s getting easier to write software for one</h1>
+    <p class="post-standfirst">A family photo album took two Mac apps. My menu bar has three more. Coding agents changed which little problems I find worth solving.</p>
+    <article>
+        <p>The problem with a family photo album is that the glue works very well.</p>
+        <p>I wanted to make one for my son. The kind with thick paper pages, where you get a stack of prints back from the photo lab and stick them in yourself. Before I could get to the glue, I had two fairly ordinary questions. What would the lab cut off? And how many photos would fit on each page?</p>
+        <p>A few years ago I probably would have spent an evening moving pictures around on the dining table. This time I wrote two Mac apps. I still need the dining table.</p>
+        <h2>One size, a hundred different decisions</h2>
+        <p>A 10 × 15 cm print has a different shape from a lot of the photos on my phone. A centre crop might be perfect for a boat. Apply the same rule to a group photo and the person at the edge might lose half a face.</p>
+        <p>What I wanted to do in bulk was choose the paper size. The bit I wanted to do myself was decide what stayed in each picture.</p>
+        <p>That became <a href="/side-projects/croprun/">CropRun</a>. I move the frame, hit Return and get the next photo. If everyone is already squeezed into the frame, I can keep the whole picture and live with white borders. If I get interrupted, the only thing I want to see when I come back is what I still have to decide.</p>
+        <figure class="shot"><a href="/side-projects/croprun/preview.webp"><img width="1440" height="900" src="/side-projects/croprun/preview.webp" alt="One paper size for the folder, a separate frame for each picture. The photos here are sample images."></a><figcaption>One paper size for the folder, a separate frame for each picture. The photos here are sample images.</figcaption></figure>
+        <p>The second app, <a href="/side-projects/photobook/">PhotoBook</a>, is a rehearsal for the messy part. I put in the dimensions of the paper, drag prints around a spread and check where they overlap. It can tell me how far to measure from the top and left edges of a page.</p>
+        <figure class="shot"><a href="/side-projects/photobook/preview.webp"><img width="1440" height="900" src="/side-projects/photobook/preview.webp" alt="The red outline catches a print hanging off the bottom of the page. I would much rather find out here."></a><figcaption>The red outline catches a print hanging off the bottom of the page. I would much rather find out here.</figcaption></figure>
+        <p>I particularly like that the output of a piece of software can be a couple of numbers you take to the table with a ruler.</p>
+        <h2>My menu bar was an early warning</h2>
+        <p>I’ve been doing this at work too. I leave a coding session to deal with something else and later want to get back to exactly where I was. That’s <a href="https://github.com/dragutin-oreski/parkbar">ParkBar</a>. I want to know how much of my weekly coding allowance is left. That’s <a href="https://github.com/dragutin-oreski/spendbar">SpendBar</a>. When the Mac starts running out of memory, <a href="https://github.com/dragutin-oreski/rigbar">RigBar</a> helps me work out which session left a simulator running.</p>
+        <p>Then there’s <a href="/side-projects/zrak/">Zrak</a>, Croatian for air. I wanted to see the readings inside my home alongside the ones outside, with the times the air purifier was running. The Mac version knows about my particular sensors. I put a small, free version on this site so you can compare two sets of readings without having my setup.</p>
+        <h2>What changed my mind about building these</h2>
+        <p>I used to weigh the time I’d save against the time it would take me to build something. A tool for a single album has a pretty poor chance of surviving that calculation.</p>
+        <p>With a coding agent, it’s much easier to get a first version in front of me while I’m still doing the thing that made me want it. And once I have a folder of photos open, I can give a much better description of what’s wrong.</p>
+        <p>For example, “let me skip this photo” sounds simple. Then I switch from a rectangular print to a square one. I skipped that photo because the rectangle cut someone out. I might want it back for the square. Now each format remembers its own decisions.</p>
+        <p>I find that part more interesting than how quickly the agent writes Swift. I can try an idea before I’ve figured out all the rules. Using it teaches me the rest.</p>
+        <p>Getting something ready for other people still takes work. What happens when someone moves a folder? Can they recover yesterday’s edits? Who answers the email when a print looks wrong? I’m working through those questions for the two photo apps.</p>
+        <p>In the meantime, I like having a category of software where one happy user is enough. Sometimes I just want to get on with making the album.</p>
+        <p class="more"><a href="/blog/">More field notes</a> · <a href="/#projects">All side projects</a></p>
+    </article>
+    </main>
+    <footer class="colophon">
+        <span>Dragutin Oreški</span>
+        <span>Anonymous analytics · no session replay</span>
+        <span>Zagreb &middot; Last updated December 2026</span>
+    </footer>
+
+</body>
+</html>

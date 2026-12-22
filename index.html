@@ -96,6 +96,12 @@
                         "@id": "https://dragutinoreski.com/#rigbar"
                     },
                     {
+                        "@id": "https://dragutinoreski.com/side-projects/croprun/#project"},
+                    {
+                        "@id": "https://dragutinoreski.com/side-projects/photobook/#project"},
+                    {
+                        "@id": "https://dragutinoreski.com/side-projects/zrak/#project"},
+                    {
                         "@id": "https://dragutinoreski.com/side-projects/pokedex/#project"
                     },
                     {
@@ -721,6 +727,11 @@
             .section { margin-top: 56px; }
             .projects { grid-template-columns: 1fr; }
         }
+        @media (max-width: 560px) {
+            .topbar { flex-direction: column; align-items: flex-start; gap: 16px; }
+            .topbar-nav { flex-wrap: wrap; }
+            .brand-mark { flex-shrink: 0; }
+        }
     </style>
     <script defer src="/analytics.js"></script>
 </head>
@@ -781,6 +792,12 @@
         <h3>Timeline</h3>
         <ul class="now-list" id="nowList">
             <li class="current">
+                <span class="now-month">Dec 2026</span>
+                <div class="body">
+                    Built <strong>CropRun and PhotoBook</strong> for a family album and shared a free browser version of <a href="/side-projects/zrak/">Zrak</a>. <a href="/blog/software-for-one/">It’s getting easier to write software for one</a>.
+                </div>
+            </li>
+            <li>
                 <span class="now-month">Dec 2026</span>
                 <div class="body">
                     Claude tests its own builds on my <strong>Android phone</strong> and films the release video. On my iPhone, Claude installs and launches the app, and I test it &mdash; <a href="blog/claude-on-a-real-phone/">how the phone loop works</a>.
@@ -1061,28 +1078,49 @@
                 <span class="proj-tag">Open source</span>
             </a>
         </div>
+        <p class="proj-group">Tools for photos and home</p>
+        <div class="projects">
+            <a href="side-projects/croprun/" class="proj-card">
+                <div class="proj-num">04</div>
+                <div class="proj-name">CropRun</div>
+                <div class="proj-desc">Prepare a folder of photos for print. Choose one paper size and adjust each crop by hand.</div>
+                <span class="proj-tag">Mac · In development</span>
+            </a>
+            <a href="side-projects/photobook/" class="proj-card">
+                <div class="proj-num">05</div>
+                <div class="proj-name">PhotoBook</div>
+                <div class="proj-desc">Lay out real prints on a paper album before you glue them down. Copy the measurements for each page.</div>
+                <span class="proj-tag">Mac · In development</span>
+            </a>
+            <a href="side-projects/zrak/" class="proj-card">
+                <div class="proj-num">06</div>
+                <div class="proj-name">Zrak</div>
+                <div class="proj-desc">Compare indoor and outdoor PM2.5 over time. Try a sample day or open your own CSV.</div>
+                <span class="proj-tag">Free web tool</span>
+            </a>
+        </div>
         <p class="proj-group">Other builds</p>
         <div class="projects">
             <a href="courses/ui-suputnik/" class="proj-card">
-                <div class="proj-num">04</div>
+                <div class="proj-num">07</div>
                 <div class="proj-name">UI Suputnik</div>
                 <div class="proj-desc">Vizualni pratitelj kroz pojmove umjetne inteligencije za studente.</div>
                 <span class="proj-tag">Course</span>
             </a>
             <a href="side-projects/pokedex/" class="proj-card">
-                <div class="proj-num">05</div>
+                <div class="proj-num">08</div>
                 <div class="proj-name">Pokedex</div>
                 <div class="proj-desc">Handheld Raspberry Pi object-recognition build with a tiny screen and voice.</div>
                 <span class="proj-tag">Toy</span>
             </a>
             <a href="side-projects/teslai/" class="proj-card">
-                <div class="proj-num">06</div>
+                <div class="proj-num">09</div>
                 <div class="proj-name">TeslAI</div>
                 <div class="proj-desc">Nikola Tesla visitor guide with QR-based local suggestions and text-only answers.</div>
                 <span class="proj-tag">Tourism</span>
             </a>
             <a href="https://strategy.dragutinoreski.com" class="proj-card">
-                <div class="proj-num">07</div>
+                <div class="proj-num">10</div>
                 <div class="proj-name">Strategy analyzer</div>
                 <div class="proj-desc">Backtesting harness for trading strategy performance.</div>
                 <span class="proj-tag">Demo</span>

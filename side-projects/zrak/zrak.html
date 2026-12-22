@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Zrak · Compare indoor and outdoor PM2.5</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#17342f;background:#f4f7f4;font:15px system-ui}main{max-width:840px;margin:auto;padding:clamp(12px,4vw,30px)}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}strong{font:600 24px Georgia}small,output{font-size:13px;color:#425953}button,select{font:inherit;color:inherit;padding:8px 11px;background:white;border:1px solid #bdcbc4;border-radius:7px;cursor:pointer}button:first-child{background:#155f54;color:white;border-color:#155f54}button:disabled{opacity:.52;cursor:default}.row{margin:22px 0 6px}.row span{font-weight:600;font-variant-numeric:tabular-nums}#inside{color:#00675e}#outside{color:#99460f}svg{display:block;width:100%;height:220px;touch-action:pan-y}input[type=range]{width:calc(100% - 48px);margin:0 10px 0 38px;accent-color:#13665b}footer{margin-top:20px}p{font-size:13px;line-height:1.55;margin-bottom:0}#error{color:#972e15}button,select{font-size:14px}
+</style>
+<main>
+<header><strong>Zrak</strong><small id="source">Sample day · PM2.5 (µg/m³)</small><select id="window" aria-label="Time range"><option value="6">Last 6 hours</option><option value="12">Last 12 hours</option><option value="24" selected>Last 24 hours</option><option value="0">All readings</option></select></header>
+<div class="row"><span id="inside"></span><span id="outside"></span><output id="time"></output></div>
+<svg id="chart" role="img" aria-label="Indoor PM2.5 in solid green and outdoor PM2.5 in dashed orange. Use the slider for exact readings."></svg>
+<input type="range" min="0" value="0" id="cursor" aria-label="Inspect readings">
+<footer><div><button id="open">Open CSV</button> <input type="file" id="file" accept=".csv,text/csv" hidden><button id="reset" disabled>Reset sample</button></div><small>Processed locally</small></footer>
+<p id="error" role="alert"></p>
+<p>Use three comma-separated columns with the header <code>time,indoor,outdoor</code>. Enter an ISO timestamp and two PM2.5 values per row. Example <code>2026-01-15T08:00:00Z,4.2,12</code>. Times display in your local time zone.</p>
+</main>
+<script>
+const el=id=>document.getElementById(id), svg=el('chart'), slider=el('cursor'), period=el('window');
+const sample=Array.from({length:97},(_,i)=>[+new Date(2026,0,15,0,15*i),5+1.6*Math.cos(i/6)+10*Math.exp(-(((i-70)/6)**2)),15+5*Math.sin(i/9)+13*Math.exp(-(((i-67)/10)**2))]);
+let data=sample, rows, x, marker;
+function line(tag,attrs,label){
+ const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);
+ if(label!==undefined)node.textContent=label;
+ svg.append(node);return node
+}
+const fmt=t=>new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+function inspect(){
+ const [t,a,b]=rows[+slider.value];
+ el('inside').textContent='Indoor '+a.toFixed(1);
+ el('outside').textContent='Outdoor '+b.toFixed(1);
+ el('time').textContent=new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' · '+fmt(t);
+ slider.setAttribute('aria-valuetext',[el('time').textContent,el('inside').textContent,el('outside').textContent].join(', '));
+ marker.setAttribute('transform','translate('+x(t)+' 0)')
+}
+function draw(){
+ const end=data.at(-1)[0], start=+period.value?end-period.value*3600000:data[0][0];
+ rows=data.filter(r=>r[0]>=start);
+ slider.max=rows.length-1;slider.value=slider.max;
+ const w=svg.clientWidth, max=Math.max(4,Math.ceil(rows.reduce((m,r)=>Math.max(m,r[1],r[2]),0)/4)*4);
+ x=t=>38+(w-52)*(t-start)/(end-start);
+ const y=v=>188-174*v/max;
+ svg.replaceChildren();
+ for(let i=0;i<5;i++){
+ const val=i*max/4;
+ line('path',{d:'M38 '+y(val)+' H'+(w-14),stroke:'#ccd9d1'});
+ line('text',{x:30,y:y(val)+4,'text-anchor':'end',fill:'#425953','font-size':11},val)
+ }
+ for(const i of [0,.5,1]){
+ const t=start+i*(end-start);
+ line('text',{x:x(t),y:209,'text-anchor':i===1?'end':i===0?'start':'middle',fill:'#425953','font-size':11},end-start>86400000?new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):fmt(t))
+ }
+ for(const k of [2,1]){
+ const color=k===1?'#00675e':'#ac5216';
+ line('polyline',{points:rows.map(r=>x(r[0])+','+y(r[k])).join(' '),fill:'none',stroke:color,'stroke-width':2.6,'stroke-linejoin':'round','stroke-dasharray':k===2?'6 4':'none'});
+ if(rows.length===1)line('circle',{cx:x(end),cy:y(rows[0][k]),r:4,fill:color})
+ }
+ marker=line('path',{d:'M0 10 V190',stroke:'#32403b','stroke-width':1});
+ el('source').textContent=(data===sample?'Sample day':'Your CSV')+' · PM2.5 (µg/m³)';
+ el('reset').disabled=data===sample;inspect()
+}
+svg.onpointermove=svg.onclick=e=>{
+ const pos=e.clientX-svg.getBoundingClientRect().left;
+ let lo=0,hi=rows.length-1;
+ while(lo<hi){const m=(lo+hi)>>1;if((x(rows[m][0])+x(rows[m+1][0]))/2<pos)lo=m+1;else hi=m}
+ slider.value=lo;inspect()
+};
+slider.oninput=inspect;period.onchange=draw;window.onresize=draw;
+el('open').onclick=()=>el('file').click();
+el('reset').onclick=()=>{data=sample;period.value='24';el('error').textContent='';draw()};
+el('file').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;e.target.value='';
+ try{
+ if(file.size>3000000)throw Error('Choose a CSV smaller than 3 MB.');
+ const lines=(await file.text()).trim().split(/\r?\n/);
+ if(lines.shift().trim().toLowerCase()!=='time,indoor,outdoor'||lines.length<2||lines.length>50000)throw Error('Use the header below and 2–50,000 rows.');
+ const next=lines.map((l,i)=>{
+ const f=l.split(',').map(s=>s.trim()),t=Date.parse(f[0]);
+ if(f.length!==3||!/^\d{4}-\d\d-\d\dT/.test(f[0])||!Number.isFinite(t)||f.slice(1).some(v=>!/^\d+(\.\d+)?$/.test(v)||+v>99999))throw Error('Check the timestamp and values on line '+(i+2)+'.');
+ return [t,+f[1],+f[2]]
+ }).sort((a,b)=>a[0]-b[0]);
+ if(next.some((r,i)=>i&&r[0]===next[i-1][0]))throw Error('Use a different time for each reading.');
+ data=next;period.value='0';el('error').textContent='';draw()
+ }catch(err){el('error').textContent=err.message}
+};draw()
+</script></html>

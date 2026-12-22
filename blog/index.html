@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blog · Dragutin Oreški</title>
-    <meta name="description" content="Notes on building AI systems: agent workflows, migrations, evaluation, and what actually holds up in production.">
+    <meta name="description" content="Notes on building software for myself and for work, from family photo albums to coding agents and production systems.">
     <link rel="canonical" href="https://dragutinoreski.com/blog/">
     <link rel="alternate" type="text/markdown" href="https://dragutinoreski.com/blog/index.html.md" title="Markdown version">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,7 +19,7 @@
                 "@id": "https://dragutinoreski.com/blog/#blog",
                 "url": "https://dragutinoreski.com/blog/",
                 "name": "Dragutin Oreški - Blog",
-                "description": "Notes on building AI systems: agent workflows, migrations, evaluation, and what actually holds up in production.",
+                "description": "Notes on building software for myself and for work, from family photo albums to coding agents and production systems.",
                 "inLanguage": "en",
                 "author": {
                     "@id": "https://dragutinoreski.com/#person"
@@ -28,6 +28,7 @@
                     "@id": "https://dragutinoreski.com/#website"
                 },
                 "blogPost": [
+                    {"@id": "https://dragutinoreski.com/blog/software-for-one/#post"},
                     {
                         "@id": "https://dragutinoreski.com/blog/claude-on-a-real-phone/#post"
                     },
@@ -243,6 +244,11 @@
             .topbar-nav { gap: 14px; font-size: 10.5px; }
             .posts { margin-top: 40px; }
         }
+        @media (max-width: 560px) {
+            .topbar { flex-direction: column; align-items: flex-start; gap: 16px; }
+            .topbar-nav { flex-wrap: wrap; }
+            .brand-mark { flex-shrink: 0; }
+        }
     </style>
     <script defer src="/analytics.js"></script>
 </head>
@@ -267,10 +273,20 @@
 
     <!-- ── Blog header ───────────────────────────────────── -->
     <h1>Blog</h1>
-    <p class="blog-sub">Notes on building AI systems &mdash; agent workflows, migrations, evaluation, and what actually holds up in production.</p>
+    <p class="blog-sub">Notes on building software for myself and for work, from family photo albums to coding agents and production systems.</p>
 
     <!-- ── Posts ─────────────────────────────────────────── -->
     <ul class="posts">
+        <li>
+            <a class="post-link" href="/blog/software-for-one/">
+                <div class="post-meta">
+                    <span>Dec 2026</span>
+                    <span>Field notes</span>
+                </div>
+                <div class="post-title">It’s getting easier to write software for one</div>
+                <p class="post-teaser">A family photo album took two Mac apps. My menu bar has three more. Coding agents changed which little problems I find worth solving.</p>
+            </a>
+        </li>
         <li>
             <a class="post-link" href="claude-on-a-real-phone/">
                 <div class="post-meta">
