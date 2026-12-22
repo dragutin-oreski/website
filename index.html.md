@@ -18,13 +18,13 @@ Agent-readable overview: https://dragutinoreski.com/llms.txt
 
 - Proactive medicine: care that reaches out before symptoms do, instead of waiting for the next appointment.
 - Keeping clinical AI auditable: deterministic rules decide what and when; the LLM only shapes how it's said.
-- Closing the loop for coding agents: Claude builds the app, puts it on a real Android phone or iPhone, tries it, and films the release video.
+- Closing the loop for coding agents: Claude builds the app, puts it on a real Android phone, tries it, and films the release video.
 - Evaluating LLM changes against frozen baselines and making go/no-go decisions from stable per-case evidence, not headline averages.
 
 ## Current and Recent Work
 
 - Founding Engineer at MEGI Health since May 2026, building AI for proactive maternal and cardiovascular care, end to end.
-- December 2026: Gave coding agents real phones: an Android phone in October, an iPhone in December. Claude installs its own test build, taps through it, checks its work and films the release video. Write-up: https://dragutinoreski.com/blog/claude-on-a-real-phone/
+- December 2026: Claude tests its own builds on my Android phone and films the release video. On my iPhone, Claude installs and launches the app, and I test it. Write-up: https://dragutinoreski.com/blog/claude-on-a-real-phone/
 - November 2026: Started AI education for the whole team, not only engineers: a shared guide, company-wide Claude skills and a channel for sharing what works; now an adoption plan built around each person's real work, where AI prepares and people decide.
 - October 2026: Standardized how the team goes from problem to shipped feature, building on Matt Pocock's AI Hero skills: grill the idea until open questions are settled, write a one-page PRD, independent agent reviews, tickets, then an agent-built epic with reviews at every step. One person carries an epic end to end.
 - September 2026: Traced every time the health assistant refused or hedged when it should have answered back to its cause (over-eager checks, routing, knowledge-base gaps) and rebuilt the answer path behind feature flags.
@@ -41,7 +41,7 @@ Agent-readable overview: https://dragutinoreski.com/llms.txt
 
 - Role: Founding Engineer.
 - Dates: May 2026 to present.
-- Work: Building AI for proactive maternal and cardiovascular care, end to end: takes product problems from doulas, clinicians and the team to release, writing the spec and building the backend, the patient and doula apps, and the AI; standardized the path from problem to shipped feature (grilling, one-page PRD, agent reviews, tickets, agent-built epic); leading AI education for the whole team; brought the Bluetooth blood-pressure cuff module in-house, work that used to need outside consultants, by giving coding agents a real Android phone and iPhone to check their build against the spec (readings in about 2 seconds instead of 15); migrated the WhatsApp delivery layer off Infobip Answers into owned, test-covered Python; built Themis, a black-box clinical LLM benchmark with ~330 judged cases, frozen baselines, gate logic, and HTML reports; working on LLM-driven patient conversations bounded by deterministic clinical rules.
+- Work: Building AI for proactive maternal and cardiovascular care, end to end: takes product problems from doulas, clinicians and the team to release, writing the spec and building the backend, the patient and doula apps, and the AI; standardized the path from problem to shipped feature (grilling, one-page PRD, agent reviews, tickets, agent-built epic); leading AI education for the whole team; brought the Bluetooth blood-pressure cuff module in-house, work that used to need outside consultants, by giving coding agents a real Android phone to check their build against the spec (readings in about 2 seconds instead of 15); migrated the WhatsApp delivery layer off Infobip Answers into owned, test-covered Python; built Themis, a black-box clinical LLM benchmark with ~330 judged cases, frozen baselines, gate logic, and HTML reports; working on LLM-driven patient conversations bounded by deterministic clinical rules.
 - Site: https://megi.ai
 
 ### Algebra Bernays

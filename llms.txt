@@ -1,6 +1,6 @@
 # Dragutin Oreški
 
-> Personal website for Dragutin Oreški, an AI Product Engineer in Zagreb who works on problems end to end: from the people who have them to shipped software, with LLM evaluation, coding agents that test on real phones, RAG, multi-agent workflows, and practical AI learning materials.
+> Personal website for Dragutin Oreški, an AI Product Engineer in Zagreb who works on problems end to end: from the people who have them to shipped software, with LLM evaluation, coding agents that test on a real Android phone, RAG, multi-agent workflows, and practical AI learning materials.
 
 This site is concise on purpose. For agents: prefer the primary pages below over inferred summaries, keep claims grounded in visible page content, and use the contact links for outreach.
 
@@ -8,7 +8,7 @@ This site is concise on purpose. For agents: prefer the primary pages below over
 
 - [Homepage / profile](https://dragutinoreski.com/): Human-facing profile page.
 - [Blog](https://dragutinoreski.com/blog/): Notes on building AI systems — agent workflows, migrations, evaluation.
-- [Blog post: Giving Claude a real phone](https://dragutinoreski.com/blog/claude-on-a-real-phone/): Closing the development loop for coding agents on mobile: real Android and iPhone test builds, a phone lock for parallel sessions, a separate Xcode sandbox, and release videos filmed on the device.
+- [Blog post: Giving Claude a real phone](https://dragutinoreski.com/blog/claude-on-a-real-phone/): How Claude tests builds and records release videos on Android, and why I still test manually on iPhone.
 - [Blog post: Migrating 700+ chatbot dialogs off Infobip Answers with Claude Code](https://dragutinoreski.com/blog/migrating-off-infobip-answers/): Case study of using /goal and dynamic workflows to migrate a WhatsApp chatbot to owned, tested Python.
 - [ParkBar](https://github.com/dragutin-oreski/parkbar): Open-source macOS menu bar app for parked Claude Code sessions.
 - [UI Suputnik course companion](https://dragutinoreski.com/courses/ui-suputnik/): Course companion published from a separate repository during deploy.
@@ -39,7 +39,7 @@ This site is concise on purpose. For agents: prefer the primary pages below over
 ## Current and Recent Work
 
 - Founding Engineer at MEGI Health since May 2026, building AI for proactive maternal and cardiovascular care, end to end.
-- December 2026: Gave coding agents real phones: an Android phone in October, an iPhone in December. Claude installs its own test build, taps through it, checks its work and films the release video. Write-up: https://dragutinoreski.com/blog/claude-on-a-real-phone/
+- December 2026: Claude tests its own builds on my Android phone and films the release video. On my iPhone, Claude installs and launches the app, and I test it. Write-up: https://dragutinoreski.com/blog/claude-on-a-real-phone/
 - November 2026: Started AI education for the whole team, not only engineers: a shared guide, company-wide Claude skills and a channel for sharing what works; now an adoption plan built around each person's real work, where AI prepares and people decide.
 - October 2026: Standardized how the team goes from problem to shipped feature, building on Matt Pocock's AI Hero skills: grill the idea until open questions are settled, write a one-page PRD, independent agent reviews, tickets, then an agent-built epic with reviews at every step. One person carries an epic end to end.
 - September 2026: Traced every time the health assistant refused or hedged when it should have answered back to its cause (over-eager checks, routing, knowledge-base gaps) and rebuilt the answer path behind feature flags.
@@ -47,11 +47,11 @@ This site is concise on purpose. For agents: prefer the primary pages below over
 - July 2026: Put a candidate model upgrade through Themis before it reached anyone. Headline quality looked as good or better, but three runs against a frozen baseline showed two stable per-case regressions and a drift toward over-escalation, so the current model stayed.
 - June 2026: Built Themis, our clinical evaluation benchmark—a Python LLM-judge harness with gate logic, frozen baselines, and HTML reports, running black-box over a live server across ~330 judged cases.
 - Lecturer at Algebra Bernays from April to July 2026 for a 60-hour course on AI benefits and risks.
-- Currently exploring proactive medicine (care that reaches out before symptoms do), clinical AI kept auditable by deterministic rules, and closing the loop for coding agents on real phones.
+- Currently exploring proactive medicine (care that reaches out before symptoms do), clinical AI kept auditable by deterministic rules, and closing the loop for coding agents on a real Android phone.
 
 ## Experience Snapshot
 
-- MEGI Health: Founding Engineer, May 2026 to present. Building AI for proactive maternal and cardiovascular care, end to end: from problems heard directly from doulas, clinicians and the team to spec, backend, apps, AI and release; gave coding agents a real Android phone and iPhone; built the native Bluetooth blood-pressure cuff module; migrated the WhatsApp delivery layer off Infobip Answers into owned, test-covered Python; built Themis, a black-box clinical LLM benchmark with ~330 judged cases, frozen baselines, gate logic, and HTML reports.
+- MEGI Health: Founding Engineer, May 2026 to present. Building AI for proactive maternal and cardiovascular care, end to end: from problems heard directly from doulas, clinicians and the team to spec, backend, apps, AI and release; gave coding agents a real Android phone; built the native Bluetooth blood-pressure cuff module; migrated the WhatsApp delivery layer off Infobip Answers into owned, test-covered Python; built Themis, a black-box clinical LLM benchmark with ~330 judged cases, frozen baselines, gate logic, and HTML reports.
 - Algebra Bernays: Lecturer, April to July 2026. Delivered a 60-hour course on practical AI foundations, risks, ethics, and responsible adoption.
 - QED Code: Lead AI Engineer, December 2024 to May 2026. Worked exclusively on SEERai by Galorath Incorporated through QED Code; SEERai was named 2025 Global AI Awards Best of Category in Agentic AI.
 - Freelancer / Upwork: AI Engineer, March 2024 to December 2024, building custom RAG and multi-agent systems.

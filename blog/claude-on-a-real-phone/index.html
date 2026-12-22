@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Giving Claude a real phone · Dragutin Oreški</title>
-    <meta name="description" content="How I closed the development loop for coding agents on mobile: Claude installs its own builds on a real Android phone and iPhone, tries them, and films the release video.">
+    <meta name="description" content="Claude tests its own builds and films release videos on my Android phone. On my iPhone, it can install and launch the app, but I still do the testing.">
     <link rel="canonical" href="https://dragutinoreski.com/blog/claude-on-a-real-phone/">
     <link rel="alternate" type="text/markdown" href="https://dragutinoreski.com/blog/claude-on-a-real-phone/index.html.md" title="Markdown version">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,7 +19,7 @@
                 "@id": "https://dragutinoreski.com/blog/claude-on-a-real-phone/#post",
                 "url": "https://dragutinoreski.com/blog/claude-on-a-real-phone/",
                 "headline": "Giving Claude a real phone",
-                "description": "How I closed the development loop for coding agents on mobile: Claude installs its own builds on a real Android phone and iPhone, tries them, and films the release video.",
+                "description": "Claude tests its own builds and films release videos on my Android phone. On my iPhone, it can install and launch the app, but I still do the testing.",
                 "inLanguage": "en",
                 "datePublished": "2026-12-07",
                 "author": {
@@ -336,14 +336,13 @@
     <h1>Giving Claude a real phone</h1>
     <p class="post-standfirst">
         Coding agents write mobile code blind: they can build it and unit-test it, but they never
-        hold the phone. This autumn I wired Claude up to my Android phone, and then to an iPhone.
-        Now it installs its own build on the device, tries it, and films the release video.
+        hold the phone. This autumn I gave Claude my Android phone. It now installs its own build, taps through the app and films the release video. On my iPhone, I still have to do the tapping and tell Claude what happened.
     </p>
 
     <div class="stats">
         <div class="stat">
-            <div class="stat-num">2</div>
-            <div class="stat-label">Real phones: Android and iPhone</div>
+            <div class="stat-num">1</div>
+            <div class="stat-label">Phone Claude can control (Android)</div>
         </div>
         <div class="stat">
             <div class="stat-num">1</div>
@@ -378,7 +377,7 @@
         </p>
 
         <figure class="diagram">
-            <svg viewBox="0 0 880 170" role="img" aria-label="The loop: the agent writes the change, builds the test app, installs it on a real phone, tries it with real taps, and films or screenshots the proof, which goes back to the agent and to review.">
+            <svg viewBox="0 0 880 170" role="img" aria-label="The Android loop: the agent writes the change, builds the test app, installs it on a real phone, tries it with real taps, and films or screenshots the proof, which goes back to the agent and to review.">
                 <defs>
                     <marker id="arr" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
                         <path d="M0,0 L9,4.5 L0,9 z" fill="#a59c84"/>
@@ -403,7 +402,7 @@
                     <text x="440" y="132" fill="#6f6754" font-size="13">what it saw goes back into the next change</text>
                 </g>
             </svg>
-            <figcaption>The part that used to be me: the two highlighted steps</figcaption>
+            <figcaption>On Android, Claude now handles the two highlighted steps.</figcaption>
         </figure>
 
         <h2>Android first: one cable, one command</h2>
@@ -442,7 +441,7 @@
                 build exists so that an agent never has to.</li>
         </ul>
 
-        <h2>Then the iPhone</h2>
+        <h2>Where the loop stops on my iPhone</h2>
         <p>
             The iPhone took longer, and the reason is the sandbox rather than the iPhone itself.
             I run my agents inside a macOS sandbox profile: they can work in the project folder and
@@ -462,13 +461,12 @@
             there.
         </p>
         <p>
-            Now the iPhone works like the Android phone. A branch goes in, a test build comes out on a
-            real device, and the agent tries it and reports what it saw.
+            That’s where Claude stops. In my setup it can’t reliably tap through the app on the iPhone or see what happens next. I pick up the phone, try the change and tell Claude what I saw.
         </p>
 
         <h2>Release videos as a side effect</h2>
         <p>
-            Once an agent can drive the phone, it can also film it. I turned that into a skill for
+            On Android, Claude can also film the steps it takes. I turned that into a skill for
             release videos. A short flow file says what to do. The agent records real taps and real
             dictation in the test app, with made-up demo data, then edits the take in
             <a href="https://www.remotion.dev/">Remotion</a> with captions and visible tap ripples.
@@ -485,7 +483,7 @@
 
         <h2>What changed</h2>
         <ul>
-            <li><strong>I stopped being the test harness.</strong> Overnight builds now come back with
+            <li><strong>I stopped doing routine Android checks.</strong> Overnight builds now come back with
                 screenshots from a real device, not with &ldquo;please check on your phone&rdquo;.</li>
             <li><strong>Reviews got concrete.</strong> A reviewer, human or agent, looks at what the
                 phone actually showed instead of a description of what it should show.</li>
@@ -498,7 +496,7 @@
         </ul>
         <p>
             This is the most fun I&rsquo;ve had with coding agents so far. When Claude writes the
-            code, deploys it to the phone in my hand, taps through it and sends me a video of the new
+            code, deploys it to my Android phone, taps through it and sends me a video of the new
             feature, I&rsquo;m mostly left with the parts I like: talking to the people who have the
             problem, and deciding what to build next.
         </p>

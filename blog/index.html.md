@@ -11,7 +11,7 @@ Canonical page: https://dragutinoreski.com/blog/
 - URL: https://dragutinoreski.com/blog/claude-on-a-real-phone/
 - Date: December 2026
 - Type: Field notes.
-- Summary: How I closed the development loop for coding agents on mobile: Claude installs its own builds on a real Android phone and iPhone, tries them, and films the release video. Covers the USB test setup, a phone lock for parallel sessions, a separate Xcode sandbox, and release videos recorded on a real device.
+- Summary: Claude tests its own builds and films release videos on my Android phone. On my iPhone, it can install and launch the app, but I still do the testing. Covers the USB test setup, a phone lock for parallel sessions, a separate Xcode sandbox, and release videos recorded on Android.
 
 ### Migrating 700+ chatbot dialogs off Infobip Answers with Claude Code
 

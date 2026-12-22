@@ -296,7 +296,7 @@
                         <div class="job-head"><span class="job-title">Founding Engineer <span class="at">@ MEGI Health</span></span><span class="job-date">05/2026 - present</span></div>
                         <p class="job-ctx">Digital health for pregnant women, new mothers and people with heart conditions. I turn feedback from doulas, patients and clinicians into shipped features, from the spec to release.</p>
                         <ul>
-                            <li><strong>Gave Claude Code a real phone</strong>: agents deploy their own builds to Android and iPhone over USB, test them and check the result against the spec before I look.</li>
+                            <li><strong>Gave Claude Code a real phone</strong>: Claude tests builds on Android over USB. On iPhone, it installs and launches the app, and I test it.</li>
                             <li>Used that loop to build the <strong>Bluetooth blood-pressure cuff integration in-house</strong>, instead of hiring an outside team for about a month. Readings reach the app in 2 s, not 15 s.</li>
                             <li>Built the <strong>clinical evaluation suite</strong> (~330 LLM-judged cases) that every model change must pass; it kept an upgrade that regressed on clinical questions out of production.</li>
                             <li>Introduced a <strong>spec-first way of working</strong> (grilling, one-page PRDs, agent reviews, agent-built epics) and lead AI education for the whole company.</li>
@@ -418,7 +418,7 @@
                         <div class="job-head"><span class="job-title">Founding Engineer <span class="at">@ MEGI Health</span></span><span class="job-date">05/2026 - present</span></div>
                         <p class="job-ctx">Digital health for pregnant women, new mothers and people with heart conditions. I turn feedback from doulas, patients and clinicians into shipped features, from the spec to release.</p>
                         <ul>
-                            <li><strong>Closed the development loop for coding agents on mobile</strong>: connected Claude Code to a real Android phone and iPhone over USB, so agents install their own test builds, tap through them and check the result against the spec before a human looks. <a href="https://dragutinoreski.com/blog/claude-on-a-real-phone/">Write-up</a>.</li>
+                            <li><strong>Closed the development loop for coding agents on Android</strong>: Claude Code installs builds over USB, taps through the app and checks the result against the spec. On iPhone, Claude installs and launches the app, and I test it. <a href="https://dragutinoreski.com/blog/claude-on-a-real-phone/">Write-up</a>.</li>
                             <li>Used it to build the <strong>Bluetooth blood-pressure cuff integration in-house</strong>, work we were about to hire an outside team for (about a month). Readings now reach the app in about 2 s instead of 15 s, checked with a real cuff. The iPhone version shares the same Kotlin module and already passes all 1,419 Android test scenarios.</li>
                             <li>Built the <strong>clinical evaluation suite</strong> that decides which model ships: ~330 LLM-judged cases run on every model or prompt change. It kept out an upgrade that scored better on average but regressed on specific clinical questions, and showed that most extra refusals came from the intent classifier, not the model.</li>
                             <li>Built a <strong>daily review of real AI conversations</strong> with an audit trail and a defect taxonomy; its first session found a new defect class (internal pipeline text in a patient-facing reply). Found and fixed a fail-open retrieval bug that would have let an assistant cite another condition's content.</li>
@@ -563,7 +563,7 @@
                 <section>
                     <div class="bar">Writing</div>
                     <ul class="proj">
-                        <li><a href="https://dragutinoreski.com/blog/claude-on-a-real-phone/"><strong>Giving Claude a real phone</strong></a> (2026): closing the development loop for coding agents on Android and iPhone.</li>
+                        <li><a href="https://dragutinoreski.com/blog/claude-on-a-real-phone/"><strong>Giving Claude a real phone</strong></a> (2026): automated testing on Android and manual checks on iPhone.</li>
                         <li><a href="https://dragutinoreski.com/blog/migrating-off-infobip-answers/"><strong>Migrating 700+ chatbot dialogs off Infobip Answers with Claude Code</strong></a> (2026).</li>
                         <li><a href="https://medium.com/@dragutin.oreski/life-is-a-marathon-not-a-sprint-e55da2f40717"><strong>Life is a marathon, not a sprint</strong></a> (2018, Medium): what my first marathon taught me about pace and keeping going.</li>
                     </ul>
