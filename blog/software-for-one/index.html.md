@@ -10,7 +10,7 @@ Written with AI. Codex drafted this post from my notes and the apps I built.
 
 The problem with a family photo album is that the glue works very well.
 
-I wanted to make one for my son. The kind with thick paper pages, where you get a stack of prints back from the photo lab and stick them in yourself. Before I could get to the glue, I had two fairly ordinary questions. What would the lab cut off? And how many photos would fit on each page?
+I wanted to make one for my wife. The kind with thick paper pages, where you get a stack of prints back from the photo lab and stick them in yourself. Before I could get to the glue, I had two fairly ordinary questions. What would the lab cut off? And how many photos would fit on each page?
 
 A few years ago I probably would have spent an evening moving pictures around on the dining table. This time I wrote two Mac apps. I still need the dining table.
 
@@ -24,9 +24,9 @@ That became [CropRun](https://dragutinoreski.com/side-projects/croprun/). I move
 
 ![One paper size for the folder, a separate frame for each picture. The photos here are sample images.](https://dragutinoreski.com/side-projects/croprun/preview.webp)
 
-The second app, [PhotoBook](https://dragutinoreski.com/side-projects/photobook/), is a rehearsal for the messy part. I put in the dimensions of the paper, drag prints around a spread and check where they overlap. It can tell me how far to measure from the top and left edges of a page.
+The second app, [BeforeGlue](https://dragutinoreski.com/side-projects/beforeglue/), is a rehearsal for the messy part. I put in the dimensions of the paper, drag prints around a spread and check where they overlap. It can tell me how far to measure from the top and left edges of a page.
 
-![The red outline catches a print hanging off the bottom of the page. I would much rather find out here.](https://dragutinoreski.com/side-projects/photobook/preview.webp)
+![The red outline catches a print hanging off the bottom of the page. I would much rather find out here.](https://dragutinoreski.com/side-projects/beforeglue/preview.webp)
 
 I particularly like that the output of a piece of software can be a couple of numbers you take to the table with a ruler.
 

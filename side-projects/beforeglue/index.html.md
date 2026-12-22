@@ -1,12 +1,12 @@
-# PhotoBook
+# BeforeGlue
 
 > Lay out real prints on a paper album before you glue them down. Copy the measurements for each page.
 
-Canonical page: https://dragutinoreski.com/side-projects/photobook/
+Canonical page: https://dragutinoreski.com/side-projects/beforeglue/
 
 Mac · In development
 
-![PhotoBook running in Croatian under its working name, Fotoalbum. Red marks a print that extends past the page.](https://dragutinoreski.com/side-projects/photobook/preview.webp)
+![BeforeGlue with its Croatian interface. Red marks a print that extends past the page.](https://dragutinoreski.com/side-projects/beforeglue/preview.webp)
 
 ## Try the layout before you reach for the glue
 
@@ -22,4 +22,4 @@ If the print files lost their dates, match them to the originals or an unpacked 
 
 The current app runs in Croatian on Apple silicon Macs with macOS 14 or later. It is in development and has no public download yet.
 
-> [Support and privacy](https://dragutinoreski.com/side-projects/photobook/support/) · [Prepare prints with CropRun](https://dragutinoreski.com/side-projects/croprun/) · [Why I built both](https://dragutinoreski.com/blog/software-for-one/)
+> [Support and privacy](https://dragutinoreski.com/side-projects/beforeglue/support/) · [Prepare prints with CropRun](https://dragutinoreski.com/side-projects/croprun/) · [Why I built both](https://dragutinoreski.com/blog/software-for-one/)

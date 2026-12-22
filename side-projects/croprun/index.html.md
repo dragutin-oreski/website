@@ -22,4 +22,4 @@ A warning flags estimates below 200 pixels per inch. Press ⇧⌘E to export app
 
 CropRun runs locally on macOS 13 or later in English and Croatian. It is still in development and has no public download yet.
 
-> [Support](https://dragutinoreski.com/side-projects/croprun/support/) · [Privacy](https://dragutinoreski.com/side-projects/croprun/privacy/) · [Plan the album with PhotoBook](https://dragutinoreski.com/side-projects/photobook/) · [The story behind both apps](https://dragutinoreski.com/blog/software-for-one/)
+> [Support](https://dragutinoreski.com/side-projects/croprun/support/) · [Privacy](https://dragutinoreski.com/side-projects/croprun/privacy/) · [Plan the album with BeforeGlue](https://dragutinoreski.com/side-projects/beforeglue/) · [The story behind both apps](https://dragutinoreski.com/blog/software-for-one/)

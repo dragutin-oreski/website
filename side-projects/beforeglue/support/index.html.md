@@ -1,8 +1,8 @@
-# PhotoBook support and privacy
+# BeforeGlue support and privacy
 
-> The current Croatian version is called Fotoalbum on your Mac.
+> Help with planning a paper photo album on your Mac.
 
-Canonical page: https://dragutinoreski.com/side-projects/photobook/support/
+Canonical page: https://dragutinoreski.com/side-projects/beforeglue/support/
 
 December 22, 2026 · In development
 
@@ -16,7 +16,7 @@ Ponovno otvori istu mapu. Ako nedostaje fotografija, vrati je na izvorno mjesto 
 
 ## Local data and privacy
 
-Fotoalbum reads photos, filenames and dates from the folders you choose. Plans, imported dates, file references and settings stay on your Mac. The app does not upload photos or collect analytics. Copying a plan puts filenames, measurements and any included dates on your system clipboard. Only paste it where you want these details shared.
+BeforeGlue reads photos, filenames and dates from the folders you choose. Plans, imported dates, file references and settings stay on your Mac. The app does not upload photos or collect analytics. Copying a plan puts filenames, measurements and any included dates on your system clipboard. Only paste it where you want these details shared.
 
 The current local build keeps plans and imported dates in ~/Library/Application Support/Fotoalbum. Quit the app and back up your plans before removing any files there. Removing those plans does not delete the originals.
 
@@ -24,4 +24,4 @@ The current local build keeps plans and imported dates in ~/Library/Application 
 
 Email Dragutin Oreški at [dragutin.oreski@gmail.com](mailto:dragutin.oreski@gmail.com) for help or questions about your data. I use your address and message to reply via Gmail. Please omit private files. Možeš pisati na hrvatskom, bez prilaganja privatnih fotografija.
 
-> [PhotoBook](https://dragutinoreski.com/side-projects/photobook/)
+> [BeforeGlue](https://dragutinoreski.com/side-projects/beforeglue/)

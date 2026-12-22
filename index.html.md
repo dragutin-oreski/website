@@ -104,9 +104,9 @@ Agent-readable overview: https://dragutinoreski.com/llms.txt
 
 Prepare a folder of photos for print. Choose one paper size and adjust each crop by hand. Mac · In development. https://dragutinoreski.com/side-projects/croprun/
 
-### PhotoBook
+### BeforeGlue
 
-Lay out real prints on a paper album before you glue them down. Copy the measurements for each page. Mac · In development. https://dragutinoreski.com/side-projects/photobook/
+Lay out real prints on a paper album before you glue them down. Copy the measurements for each page. Mac · In development. https://dragutinoreski.com/side-projects/beforeglue/
 
 ### Zrak
 
